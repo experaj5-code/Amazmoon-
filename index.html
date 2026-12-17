@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>سامانه جامع تصحیح هوشمند OMR و صدور کارنامه شبیه‌ساز کنکور | گروه مشاوره سپیده زهدی</title>
+    <title>سامانه جامع اعلام نتایج، تصحیح هوشمند OMR و صدور کارنامه آزمون شبیه‌ساز کنکور سراسری — گروه مشاوره سپیده زهدی | طراحی و تنظیم: امیرمحمد مختاری</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -66,7 +66,7 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%) rotate(-28deg);
-            font-size: 2.4rem;
+            font-size: 2.3rem;
             font-weight: 900;
             color: rgba(30, 58, 138, 0.055);
             white-space: nowrap;
@@ -75,8 +75,8 @@
             z-index: 0;
         }
         @keyframes pulseBorder {
-            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7); }
-            50% { box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25); }
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.75); }
+            50% { box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.25); }
         }
         .suspect-pulse {
             animation: pulseBorder 1.4s infinite;
@@ -122,22 +122,27 @@
                     <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
                     </svg>
-                    <span class="text-[8px] font-black tracking-tighter text-amber-200">OMR PRO</span>
+                    <span class="text-[8px] font-black tracking-tighter text-amber-200">SANJESH</span>
                 </div>
                 <div>
-                    <h1 class="text-sm sm:text-base md:text-lg font-black tracking-tight leading-snug">
-                        سامانه جامع تصحیح هوشمند OMR و صدور کارنامه آزمون شبیه‌ساز کنکور سراسری
-                    </h1>
-                    <p class="text-xs text-blue-100 mt-0.5">
-                        گروه آزمایشی علوم تجربی — منطبق بر ساختار و تراز سازمان سنجش آموزش کشور (دفترچه‌های A، B و C)
+                    <div class="flex flex-wrap items-center justify-center md:justify-start gap-2">
+                        <h1 class="text-sm sm:text-base md:text-lg font-black tracking-tight leading-snug">
+                            سامانه جامع اعلام نتایج، تصحیح هوشمند OMR و صدور کارنامه آزمون شبیه‌ساز کنکور سراسری
+                        </h1>
+                        <span class="bg-amber-400 text-sanjesh-dark text-[10px] font-black px-2.5 py-0.5 rounded-full">
+                            آزمون جامع شبیه‌ساز کنکور سراسری — گروه علوم تجربی | کد ۱۵۵ سوالی
+                        </span>
+                    </div>
+                    <p class="text-xs text-blue-100 mt-1">
+                        درگاه الکترونیکی اعلام درصد، تراز و رتبه مطابق استاندارد سازمان سنجش آموزش کشور (دفترچه‌های A، B و C)
                     </p>
                 </div>
             </div>
 
             <div class="flex items-center gap-2.5 shrink-0">
-                <div class="bg-white/10 border border-white/25 rounded-lg px-3.5 py-1.5 text-center">
+                <div class="bg-white/10 border border-white/25 rounded-xl px-4 py-2 text-center shadow-sm">
                     <div class="text-xs sm:text-sm font-black text-amber-300">گروه مشاوره سپیده زهدی</div>
-                    <div class="text-[11px] text-blue-100">طراحی و تنظیم: امیرمحمد مختاری</div>
+                    <div class="text-[11px] font-bold text-blue-100 mt-0.5">طراحی و تنظیم: امیرمحمد مختاری</div>
                 </div>
             </div>
         </div>
@@ -146,16 +151,16 @@
     <!-- بدنه اصلی -->
     <main class="flex-grow max-w-7xl w-full mx-auto px-3 sm:px-5 py-6">
 
-        <!-- ==================== بخش ۱: صفحه ورود داوطلب ==================== -->
+        <!-- ==================== بخش ۱: صفحه ورود داوطلب (نمای پیش‌فرض) ==================== -->
         <section id="studentLoginView" class="max-w-md mx-auto my-4">
             <div class="bg-white rounded-2xl border border-slate-300 border-t-4 border-t-sanjesh-navy shadow-xl overflow-hidden">
                 <div class="bg-sanjesh-light border-b border-sanjesh-border px-5 py-4 text-center">
                     <span class="inline-block bg-sanjesh-navy text-white text-[11px] font-bold px-3 py-1 rounded-full mb-2">
-                        درگاه الکترونیکی مشاهده کارنامه اولیه (my.sanjesh)
+                        درگاه مشاهده کارنامه اولیه داوطلبان (my.sanjesh)
                     </span>
-                    <h2 class="text-lg font-black text-sanjesh-navy">ورود داوطلبان به سامانه کارنامه</h2>
+                    <h2 class="text-lg font-black text-sanjesh-navy">ورود به سامانه اعلام نتایج آزمون جامع</h2>
                     <p class="text-xs text-slate-600 mt-1">
-                        شماره داوطلبی ۴ رقمی و رمز ورود اختصاصی خود را وارد نمایید.
+                        شماره داوطلبی (۴ رقمی) و رمز عبور اختصاصی خود را وارد نمایید.
                     </p>
                 </div>
 
@@ -166,42 +171,42 @@
                         </label>
                         <input type="text" id="loginCandId" maxlength="6" required autocomplete="off"
                             placeholder="مثال: 1001"
-                            class="w-full px-4 py-2.5 text-center text-base font-extrabold tracking-widest border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-royal focus:bg-blue-50/30 transition">
+                            class="w-full px-4 py-2.5 text-center text-base font-extrabold tracking-widest border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-royal focus:bg-blue-50/30 transition ltr-num">
                     </div>
 
                     <div>
                         <label for="loginCandPass" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
-                            رمز ورود اختصاصی:
+                            رمز عبور اختصاصی:
                         </label>
                         <input type="password" id="loginCandPass" required
-                            placeholder="رمز درج‌شده روی کارت ورود به جلسه"
-                            class="w-full px-4 py-2.5 text-center text-base font-extrabold tracking-widest border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-royal focus:bg-blue-50/30 transition">
+                            placeholder="رمز اختصاصی داوطلب"
+                            class="w-full px-4 py-2.5 text-center text-base font-extrabold tracking-widest border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-royal focus:bg-blue-50/30 transition ltr-num">
                     </div>
 
                     <div id="studentLoginError" class="hidden bg-red-50 border border-red-300 text-red-700 text-xs font-bold rounded-xl p-3 text-center">
-                        شماره داوطلبی یا رمز ورود اختصاصی نادرست است.
+                        شماره داوطلبی یا رمز عبور اختصاصی نادرست است. لطفاً اطلاعات خود را مجدداً بررسی کنید.
                     </div>
 
                     <button type="submit"
                         class="w-full bg-sanjesh-navy hover:bg-sanjesh-royal text-white font-extrabold py-3 px-4 rounded-xl shadow-md transition cursor-pointer text-sm">
-                        مشاهده کارنامه علمی و رتبه کل
+                        دریافت کارنامه علمی، درصد و رتبه کل
                     </button>
                 </form>
 
                 <div class="bg-slate-50 border-t border-slate-200 px-5 py-3.5 text-center space-y-2">
-                    <p class="text-[11px] text-slate-500">پیش‌نمایش نمونه کارنامه صادرشده:</p>
+                    <p class="text-[11px] text-slate-500">پیش‌نمایش فوری نمونه کارنامه صادرشده:</p>
                     <button type="button" onclick="loginDemoStudent()"
                         class="w-full bg-emerald-50 hover:bg-emerald-100 text-sanjesh-emerald border border-emerald-300 font-bold text-xs py-2.5 px-3 rounded-xl transition cursor-pointer">
-                        مشاهده کارنامه نمونه — شماره 1001 / رمز 1234
+                        مشاهده کارنامه نمونه (شماره داوطلبی 1001 / رمز 1234)
                     </button>
                 </div>
             </div>
 
             <div class="mt-4 bg-white border border-slate-200 rounded-xl p-3.5 text-xs text-slate-600 flex items-center justify-between gap-2 shadow-sm">
-                <span>ویژه برگزارکنندگان و مشاوران آزمون:</span>
+                <span>ویژه مشاوران و برگزارکنندگان آزمون:</span>
                 <button type="button" onclick="openAdminAuthModal()"
-                    class="bg-slate-800 hover:bg-sanjesh-navy text-white font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
-                    ورود به پنل تصحیح OMR و مدیریت
+                    class="bg-slate-800 hover:bg-sanjesh-navy text-white font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+                    پنل مدیریت مشاور
                 </button>
             </div>
         </section>
@@ -212,7 +217,7 @@
             <div class="bg-white rounded-xl border border-slate-300 p-3 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
                 <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-sanjesh-navy">
                     <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
-                    <span>کارنامه اولیه آزمون شبیه‌ساز کنکور سراسری صادر شده است.</span>
+                    <span>کارنامه اولیه آزمون شبیه‌ساز کنکور سراسری (کد ۱۵۵ سوالی) صادر شده است.</span>
                 </div>
                 <div class="flex items-center gap-2">
                     <button type="button" onclick="window.print()"
@@ -220,7 +225,7 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
                         </svg>
-                        <span>چاپ / دریافت PDF کارنامه</span>
+                        <span>چاپ / ذخیره PDF کارنامه</span>
                     </button>
                     <button type="button" onclick="logoutStudent()"
                         class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm py-2 px-4 rounded-lg transition cursor-pointer">
@@ -235,23 +240,23 @@
 
                 <!-- سرصفحه کارنامه -->
                 <div class="border-b-2 border-sanjesh-navy pb-3.5 mb-4 flex flex-col sm:flex-row items-center justify-between gap-3 relative z-10">
-                    <div class="border-2 border-sanjesh-navy bg-sanjesh-light px-3.5 py-2 rounded-xl text-center min-w-[205px]">
+                    <div class="border-2 border-sanjesh-navy bg-sanjesh-light px-3.5 py-2 rounded-xl text-center min-w-[215px]">
                         <div class="text-sm font-black text-sanjesh-navy">گروه مشاوره سپیده زهدی</div>
                         <div class="text-[11px] font-bold text-slate-600 mt-0.5">طراحی و تنظیم: امیرمحمد مختاری</div>
                     </div>
 
                     <div class="text-center">
                         <h2 class="text-base sm:text-lg font-black text-sanjesh-navy">
-                            کارنامه اولیه آزمون شبیه‌ساز کنکور سراسری
+                            کارنامه اولیه آزمون جامع شبیه‌ساز کنکور سراسری
                         </h2>
                         <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">
-                            گروه آزمایشی علوم تجربی — دفترچه‌های ۱ (A)، ۲ (B) و ۳ (C)
+                            گروه آزمایشی علوم تجربی — کد ۱۵۵ سوالی (دفترچه‌های A، B و C)
                         </p>
                     </div>
 
-                    <div class="border border-slate-400 bg-slate-50 px-3 py-2 rounded-xl text-xs space-y-1 min-w-[175px]">
+                    <div class="border border-slate-400 bg-slate-50 px-3 py-2 rounded-xl text-xs space-y-1 min-w-[180px]">
                         <div><strong>وضعیت داوطلب:</strong> <span class="text-sanjesh-emerald font-bold">حاضر در جلسه</span></div>
-                        <div><strong>تعداد کل سوالات:</strong> ۱۵۵ سوال</div>
+                        <div><strong>مجموع ضرایب دروس:</strong> ۳۶ (۱۵۵ سوال)</div>
                     </div>
                 </div>
 
@@ -278,7 +283,7 @@
                                 <tr>
                                     <th>نمره کل آزمون اختصاصی (تراز کل)</th>
                                     <td class="font-black text-base text-sanjesh-navy bg-blue-50/70 ltr-num" id="repTotalTaraz">—</td>
-                                    <th>رتبه کل در آزمون</th>
+                                    <th>رتبه کل در بین شرکت‌کنندگان</th>
                                     <td class="font-black text-base text-sanjesh-emerald bg-emerald-50/70 ltr-num" id="repRank">—</td>
                                 </tr>
                             </tbody>
@@ -290,7 +295,7 @@
                 <div class="mb-4 relative z-10">
                     <div class="bg-sanjesh-navy text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-t-lg flex justify-between items-center">
                         <span>۲. جدول اعلام درصدها و نمرات تراز دروس اختصاصی (مطابق کارنامه سازمان سنجش)</span>
-                        <span class="text-[11px] font-normal text-blue-200 hidden sm:inline">پاسخ دوگانه (مخدوش) معادل یک پاسخ غلط محاسبه می‌شود</span>
+                        <span class="text-[11px] font-normal text-blue-200 hidden sm:inline">پاسخ دوگانه معادل یک پاسخ غلط در محاسبه نمره منفی اعمال شده است</span>
                     </div>
                     <div class="overflow-x-auto">
                         <table class="sanjesh-table">
@@ -298,14 +303,13 @@
                                 <tr>
                                     <th>ردیف</th>
                                     <th>نام درس</th>
-                                    <th>ضریب</th>
-                                    <th>تعداد کل</th>
+                                    <th>ضریب کنکور</th>
+                                    <th>تعداد کل سوالات</th>
                                     <th>صحیح</th>
-                                    <th>غلط</th>
-                                    <th>دوگانه</th>
+                                    <th>غلط (شامل دوگانه)</th>
                                     <th>نزده</th>
-                                    <th>درصد داوطلب</th>
-                                    <th>میانگین درصد داوطلبان</th>
+                                    <th>درصد خام داوطلب</th>
+                                    <th>میانگین درصد شرکت‌کنندگان</th>
                                     <th>بالاترین درصد</th>
                                     <th>تراز درس</th>
                                 </tr>
@@ -315,29 +319,30 @@
                     </div>
                 </div>
 
-                <!-- تحلیل افت انرژی و مدیریت زمان بین دفترچه‌ها -->
+                <!-- تحلیل مدیریت زمان و افت انرژی بین دفترچه‌های A، B و C -->
                 <div class="mb-4 relative z-10">
                     <div class="bg-slate-800 text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-t-lg">
-                        ۳. نمودار مقایسه افت انرژی و مدیریت زمان بین دفترچه‌های A، B و C
+                        ۳. تحلیل مقایسه مدیریت زمان و افت انرژی بین دفترچه A (۱–۴۵)، دفترچه B (۴۶–۱۱۰) و دفترچه C (۱۱۱–۱۵۵)
                     </div>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-3 border border-t-0 border-slate-400 p-3 bg-slate-50/70 rounded-b-lg" id="bookletEnergyContainer"></div>
                 </div>
 
-                <!-- باکس تحلیل اولیه مشاور -->
+                <!-- باکس تحلیل مشاوره‌ای (قابل ویرایش در صفحه کارنامه توسط مشاور) -->
                 <div class="mb-4 relative z-10 border-2 border-sanjesh-royal bg-sanjesh-light/75 rounded-xl p-3.5">
-                    <div class="flex items-center justify-between border-b border-sanjesh-border pb-1.5 mb-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-sanjesh-border pb-1.5 mb-2">
                         <h3 class="text-xs sm:text-sm font-black text-sanjesh-navy">
                             ۴. تحلیل اختصاصی گروه مشاوره سپیده زهدی (امیرمحمد مختاری)
                         </h3>
-                        <span class="text-[10px] font-bold bg-sanjesh-navy text-white px-2.5 py-0.5 rounded-full">گزارش مشاوره‌ای</span>
+                        <span class="text-[10px] font-bold bg-sanjesh-navy text-white px-2.5 py-0.5 rounded-full no-print">قابل ویرایش مستقیم برای چاپ کارنامه</span>
                     </div>
-                    <p id="repCounselorNote" class="text-xs sm:text-sm text-slate-800 leading-relaxed text-justify"></p>
+                    <div id="repCounselorNote" contenteditable="true"
+                        class="text-xs sm:text-sm text-slate-800 leading-relaxed text-justify focus:outline-none focus:bg-white focus:p-2 focus:rounded-lg transition"></div>
                 </div>
 
                 <!-- بررسی سوال به سوال ۱ تا ۱۵۵ -->
                 <div class="relative z-10 page-break">
                     <div class="bg-sanjesh-navy text-white text-xs sm:text-sm font-bold px-3 py-1.5 rounded-t-lg flex flex-wrap items-center justify-between gap-2">
-                        <span>۵. بررسی سوال‌به‌سوال ۱ تا ۱۵۵ (کلید صحیح در برابر گزینه پاسخ‌برگ داوطلب)</span>
+                        <span>۵. کارنامه سوال‌به‌سوال ۱ تا ۱۵۵ (کلید رسمی در برابر پاسخ ثبت‌شده داوطلب)</span>
                         <div class="flex items-center gap-3 text-[11px] font-normal">
                             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span> صحیح</span>
                             <span class="inline-flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-red-400"></span> غلط</span>
@@ -355,9 +360,9 @@
             <!-- نوار بالای پنل مدیریت -->
             <div class="bg-sanjesh-dark text-white rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3">
                 <div>
-                    <div class="flex items-center gap-2">
-                        <span class="bg-amber-400 text-sanjesh-dark text-[11px] font-black px-2.5 py-0.5 rounded-md">نسخه ضدخطا (Zero Silent Error)</span>
-                        <h2 class="text-base sm:text-lg font-black">پنل تصحیح هوشمند OMR و مدیریت کارنامه‌ها</h2>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-emerald-400 text-sanjesh-dark text-[11px] font-black px-2.5 py-0.5 rounded-md">کلید رسمی ۱۵۵ سوال بارگذاری و قفل شده است</span>
+                        <h2 class="text-base sm:text-lg font-black">پنل مدیریت مشاور و تصحیح هوشمند OMR (ضریب خطای صفر)</h2>
                     </div>
                     <p class="text-xs text-slate-300 mt-1">گروه مشاوره سپیده زهدی — طراحی و تنظیم: امیرمحمد مختاری</p>
                 </div>
@@ -372,30 +377,30 @@
             <!-- تب‌های ۴ گانه پنل مدیریت -->
             <div class="bg-white rounded-xl border border-slate-300 p-1.5 flex flex-wrap gap-1.5 shadow-sm">
                 <button type="button" id="adminTabBtn_sheets" onclick="switchAdminTab('sheets')"
-                    class="flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                    ۱. چاپ پاسخ‌برگ‌های کالیبره‌شده
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    ۱. چاپ پاسخ‌برگ‌های استاندارد OMR
                 </button>
                 <button type="button" id="adminTabBtn_omr" onclick="switchAdminTab('omr')"
-                    class="flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-sanjesh-navy text-white transition cursor-pointer">
-                    ۲. اسکنر هوشمند OMR (ضدخطا)
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-sanjesh-navy text-white transition cursor-pointer">
+                    ۲. اسکنر و تصحیح هوشمند OMR (ضریب خطای صفر)
+                </button>
+                <button type="button" id="adminTabBtn_key" onclick="switchAdminTab('key')"
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    ۳. مدیریت کلید ۱۵۵ سوال
                 </button>
                 <button type="button" id="adminTabBtn_students" onclick="switchAdminTab('students')"
-                    class="flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                    ۳. کلید ۱۵۵ سوال و لیست داوطلبان
-                </button>
-                <button type="button" id="adminTabBtn_export" onclick="switchAdminTab('export')"
-                    class="flex-1 min-w-[160px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-                    ۴. پشتیبان‌گیری و انتشار گیت‌هاب
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-lg text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    ۴. مدیریت داوطلبان و خروجی نهایی سایت
                 </button>
             </div>
 
-            <!-- تب ۱: چاپ پاسخ‌برگ‌های کالیبره‌شده -->
+            <!-- تب ۱: چاپ پاسخ‌برگ‌های استاندارد OMR -->
             <div id="adminTabContent_sheets" class="hidden bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
                     <div>
-                        <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">پاسخ‌برگ‌های هم‌مختصات و کالیبره‌شده با موتور OMR (۱-A، ۲-B و ۳-C)</h3>
+                        <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">پاسخ‌برگ‌های هم‌مختصات و کالیبره‌شده A4 (۱-A، ۲-B و ۳-C)</h3>
                         <p class="text-xs text-slate-600 mt-0.5">
-                            دارای ۴ مارکر مشکی گوشه با حاشیه سفید محافظ (Quiet Zone)، مارکرهای تشخیص خودکار نوع دفترچه و جدول کد داوطلبی ۴ رقمی.
+                            دارای ۴ مربع مشکی کالیبراسیون گوشه با حاشیه سفید محافظ (Quiet Zone)، مارکرهای تشخیص خودکار نوع دفترچه و شبکه حبابی کد داوطلبی ۴ رقمی.
                         </p>
                     </div>
                     <button type="button" onclick="printCalibratedSheetsWindow()"
@@ -406,35 +411,33 @@
                 <div id="calibratedSheetsPreviewArea" class="grid grid-cols-1 lg:grid-cols-3 gap-4 bg-slate-100 p-4 rounded-xl"></div>
             </div>
 
-            <!-- تب ۲: موتور بینایی ماشین OMR فوق‌دقیق ضدخطا -->
+            <!-- تب ۲: اسکنر و تصحیح هوشمند OMR (ضریب خطای صفر) -->
             <div id="adminTabContent_omr" class="grid grid-cols-1 lg:grid-cols-12 gap-5">
                 <!-- ستون کنترل و بوم تعاملی -->
                 <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-4">
-                    <div class="border-b border-slate-200 pb-3 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">اسکنر و پردازشگر تصویر پاسخ‌برگ (پشتیبانی از آپلود دسته‌ای)</h3>
-                            <p class="text-xs text-slate-600 mt-0.5">
-                                تشخیص خودکار نوع دفترچه (A/B/C)، اصلاح پرسپکتیو ۴ گوشه، نمونه‌برداری مرکزی ۶۵٪ و هشدار حباب‌های کمرنگ.
-                            </p>
-                        </div>
+                    <div class="border-b border-slate-200 pb-3">
+                        <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">پردازشگر تصویر پاسخ‌برگ (آپلود دسته‌ای + اصلاح پرسپکتیو + ذره‌بین)</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">
+                            نمونه‌برداری مرکزی ۶۵٪ با حذف روشنایی پس‌زمینه محلی و هشدار خودکار حباب‌های کمرنگ یا مشکوک.
+                        </p>
                     </div>
 
                     <!-- آپلود دسته‌ای و انتخاب نوع برگه -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">آپلود تکی یا دسته‌ای تصاویر اسکن‌شده:</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">آپلود تکی یا دسته‌ای تصاویر پاسخ‌برگ:</label>
                             <input type="file" id="omrBatchUpload" accept="image/*" multiple
                                 class="w-full text-xs text-slate-600 file:ml-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sanjesh-navy file:text-white hover:file:bg-sanjesh-royal cursor-pointer border border-slate-300 rounded-xl p-1">
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-700 mb-1">نوع پاسخ‌برگ (تشخیص خودکار یا انتخاب دستی):</label>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">نوع پاسخ‌برگ:</label>
                             <select id="omrSheetSelector" onchange="onManualSheetSelectorChange()"
                                 class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:border-sanjesh-royal focus:outline-none">
                                 <option value="AUTO">تشخیص هوشمند خودکار از روی مارکر برگه</option>
                                 <option value="1A">پاسخ‌برگ ۱-A (زیست‌شناسی: سوالات ۱ تا ۴۵)</option>
-                                <option value="2B">پاسخ‌برگ ۲-B (فیزیک و شیمی: سوالات ۴۶ تا ۱۱۰)</option>
-                                <option value="3C">پاسخ‌برگ ۳-C (ریاضی و زمین: سوالات ۱۱۱ تا ۱۵۵)</option>
+                                <option value="2B">پاسخ‌برگ ۲-B (فیزیک ۴۶–۷۵ و شیمی ۷۶–۱۱۰)</option>
+                                <option value="3C">پاسخ‌برگ ۳-C (ریاضی ۱۱۱–۱۴۰ و زمین ۱۴۱–۱۵۵)</option>
                             </select>
                         </div>
                     </div>
@@ -479,19 +482,18 @@
                     </div>
 
                     <div class="bg-blue-50 border border-blue-200 rounded-xl px-3 py-2 text-[11px] text-sanjesh-navy leading-relaxed">
-                        <strong>دقت ۱۰۰٪ با دستگیره و ذره‌بین:</strong> اگر عکس با موبایل و زاویه کج گرفته شده، در «نمای کالیبراسیون ۴ گوشه» دایره‌های قرمز (<span class="ltr-num font-bold">TL, TR, BR, BL</span>) را بکشید؛ ذره‌بین دقیق باز می‌شود تا مرکز هر مربع مشکی را قفل کنید.
+                        <strong>کالیبراسیون پیکسلی:</strong> در «نمای کالیبراسیون ۴ گوشه» می‌توانید دستگیره‌های قرمز (<span class="ltr-num font-bold">TL, TR, BR, BL</span>) را با ماوس یا انگشت بکشید؛ ذره‌بین دقیق باز می‌شود تا مرکز هر مربع مشکی را قفل کنید.
                     </div>
 
                     <!-- بوم تعاملی OMR به همراه ذره‌بین -->
                     <div class="border-2 border-slate-300 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center relative min-h-[400px]">
                         <canvas id="omrCanvas" class="max-w-full h-auto block touch-none cursor-crosshair"></canvas>
-                        <!-- ذره‌بین گوشه بالا سمت چپ هنگام جابه‌جایی نقاط گوشه -->
                         <div id="magnifierBox" class="hidden absolute top-3 left-3 border-2 border-amber-400 rounded-full overflow-hidden shadow-2xl bg-white pointer-events-none z-20">
                             <canvas id="magnifierCanvas" width="130" height="130"></canvas>
                         </div>
                         <div id="omrCanvasPlaceholder" class="text-center text-slate-400 p-6 text-xs space-y-2">
-                            <p class="font-bold text-sm text-slate-200">هنوز تصویری بارگذاری نشده است</p>
-                            <p>تصاویر پاسخ‌برگ را انتخاب کنید یا یکی از دکمه‌های «تست اسکنر با نمونه» را بزنید.</p>
+                            <p class="font-bold text-sm text-slate-200">تصویر پاسخ‌برگ را انتخاب کنید</p>
+                            <p>می‌توانید چندین تصویر اسکن‌شده را هم‌زمان انتخاب کنید یا از دکمه‌های «تست اسکنر» استفاده نمایید.</p>
                         </div>
                     </div>
                 </div>
@@ -512,7 +514,7 @@
                             <span class="text-xs font-black text-amber-900">هشدار: سوالات دارای حباب کمرنگ یا پاک‌شدگی ناقص</span>
                             <span id="suspectCountBadge" class="bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full ltr-num">0</span>
                         </div>
-                        <p class="text-[11px] text-amber-800">برای رسیدن به خطای صفر، روی هر سوال مشکوک زیر کلیک کنید تا وضعیت آن تایید یا اصلاح شود:</p>
+                        <p class="text-[11px] text-amber-800">روی هر شماره سوال مشکوک زیر کلیک کنید تا وضعیت آن تایید یا اصلاح شود:</p>
                         <div id="suspectQuestionsChips" class="flex flex-wrap gap-1.5"></div>
                     </div>
 
@@ -535,12 +537,12 @@
                     <div>
                         <label class="block text-xs font-bold text-slate-700 mb-1">نام و نام خانوادگی داوطلب:</label>
                         <input type="text" id="scannedCandName"
-                            placeholder="نام داوطلب (در صورت ثبت‌نام قبلی خودکار پر می‌شود)"
+                            placeholder="نام داوطلب (در صورت ثبت قبلی خودکار پر می‌شود)"
                             class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:border-sanjesh-navy focus:outline-none">
                     </div>
 
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">یادداشت مشاوره‌ای (اختیاری):</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">یادداشت مشاوره‌ای اختصاصی (اختیاری):</label>
                         <textarea id="scannedCandNote" rows="2"
                             placeholder="در صورت خالی گذاشتن، تحلیل هوشمند خودکار تولید می‌شود..."
                             class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs focus:border-sanjesh-navy focus:outline-none"></textarea>
@@ -557,7 +559,7 @@
                     <!-- نوار بازبینی کامل سوالات برگه -->
                     <div>
                         <div class="flex items-center justify-between mb-1">
-                            <span class="text-xs font-bold text-slate-700">بازبینی تمام سوالات برگه (کلیک برای تغییر):</span>
+                            <span class="text-xs font-bold text-slate-700">بازبینی و تغییر دستی تک‌تک سوالات (کلیک کنید):</span>
                             <span class="text-[10px] text-slate-500">0:نزده | 1..4:گزینه | 9:دوگانه</span>
                         </div>
                         <div id="scannedQuestionsReviewStrip" class="max-h-44 overflow-y-auto border border-slate-300 rounded-xl p-2 bg-slate-50 grid grid-cols-5 gap-1.5 text-[11px]">
@@ -567,17 +569,79 @@
 
                     <button type="button" id="btnSaveScannedSheet" onclick="saveScannedResultToDb()" disabled
                         class="w-full bg-sanjesh-navy hover:bg-sanjesh-royal disabled:opacity-40 text-white font-black py-3 px-4 rounded-xl shadow-md transition cursor-pointer text-xs sm:text-sm">
-                        تایید نهایی و ثبت در کارنامه داوطلب
+                        ثبت در کارنامه داوطلب
                     </button>
                     <div id="omrSaveFeedback" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-2.5 text-center"></div>
                 </div>
             </div>
 
-            <!-- تب ۳: مدیریت کلید ۱۵۵ سوال و لیست داوطلبان -->
+            <!-- تب ۳: مدیریت کلید ۱۵۵ سوال -->
+            <div id="adminTabContent_key" class="hidden bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">مدیریت کلید ۱۵۵ سوال آزمون جامع</h3>
+                            <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[11px] font-black px-3 py-0.5 rounded-full">
+                                کلید رسمی ۱۵۵ سوال بارگذاری و قفل شده است
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-600 mt-1">
+                            کلید رسمی مطابق سه دفترچه طراحی‌شده (۱ تا ۱۵۵) از قبل ثبت شده است. در صورت نیاز می‌توانید گزینه‌ها را تغییر دهید یا به کلید رسمی بازنشانی کنید.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="resetToOfficialVerifiedKey()"
+                            class="bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-xs py-2.5 px-4 rounded-xl transition cursor-pointer">
+                            بازنشانی به کلید رسمی ۱۵۵ سوال
+                        </button>
+                        <button type="button" onclick="saveKeyFromEditor()"
+                            class="bg-sanjesh-navy hover:bg-sanjesh-royal text-white font-extrabold text-xs py-2.5 px-5 rounded-xl shadow cursor-pointer">
+                            ذخیره تغییرات کلید
+                        </button>
+                    </div>
+                </div>
+
+                <!-- خلاصه ۵ درس و رشته‌های تفکیک‌شده -->
+                <div class="grid grid-cols-1 md:grid-cols-5 gap-2.5 text-[11px]">
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <div class="font-black text-sanjesh-navy">زیست‌شناسی (۱ تا ۴۵)</div>
+                        <div class="font-mono text-[10px] text-slate-600 break-all ltr-num mt-1">232221123323231111313212324223422222323142224</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <div class="font-black text-sanjesh-navy">فیزیک (۴۶ تا ۷۵)</div>
+                        <div class="font-mono text-[10px] text-slate-600 break-all ltr-num mt-1">321221212112313232132231221121</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <div class="font-black text-sanjesh-navy">شیمی (۷۶ تا ۱۱۰)</div>
+                        <div class="font-mono text-[10px] text-slate-600 break-all ltr-num mt-1">21233221212223232222142222131331141</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <div class="font-black text-sanjesh-navy">ریاضی (۱۱۱ تا ۱۴۰)</div>
+                        <div class="font-mono text-[10px] text-slate-600 break-all ltr-num mt-1">213314121233213111121111311111</div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+                        <div class="font-black text-sanjesh-navy">زمین‌شناسی (۱۴۱ تا ۱۵۵)</div>
+                        <div class="font-mono text-[10px] text-slate-600 break-all ltr-num mt-1">222222223122212</div>
+                    </div>
+                </div>
+
+                <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-2">
+                    <label class="block text-xs font-bold text-sanjesh-navy">
+                        رشته کامل کلید ۱۵۵ سوال (تعداد کاراکتر معتبر: <span id="keyEditorCharCount" class="ltr-num text-sanjesh-royal">155</span> / 155):
+                    </label>
+                    <textarea id="keyEditorTextarea" rows="2" maxlength="155" oninput="onKeyTextareaInput()"
+                        class="w-full p-2.5 border-2 border-slate-300 rounded-xl font-mono text-xs sm:text-sm tracking-widest ltr-num text-left focus:border-sanjesh-navy focus:outline-none"></textarea>
+                    <div id="keyEditorFeedback" class="hidden text-xs font-bold"></div>
+                </div>
+
+                <div id="visualKeyGridContainer" class="space-y-4"></div>
+            </div>
+
+            <!-- تب ۴: مدیریت داوطلبان و خروجی نهایی سایت -->
             <div id="adminTabContent_students" class="hidden space-y-5">
-                <!-- ثبت‌نام و ویرایش دستی داوطلب -->
+                <!-- ثبت‌نام اولیه یا ویرایش داوطلب -->
                 <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-3">
-                    <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">ثبت‌نام اولیه یا ویرایش اطلاعات داوطلب</h3>
+                    <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">افزودن یا ویرایش داوطلب (پیش‌ثبت‌نام یا اصلاح مشخصات)</h3>
                     <form id="addStudentForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
                         <div>
                             <label class="block text-xs font-bold text-slate-700 mb-1">شماره داوطلبی (۴ رقمی):</label>
@@ -604,13 +668,27 @@
                             ذخیره داوطلب
                         </button>
                     </form>
+
+                    <!-- ورود دسته‌ای داوطلبان (Import CSV/Lines) -->
+                    <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs">
+                        <summary class="font-extrabold text-sanjesh-navy cursor-pointer">افزودن گروهی لیست ثبت‌نامی‌ها (کپی/پیست از اکسل یا متن)</summary>
+                        <div class="mt-2.5 space-y-2">
+                            <p class="text-slate-600">هر داوطلب را در یک خط با فرمت <code class="bg-white px-1.5 py-0.5 border rounded ltr-num">شماره داوطلبی | رمز | نام و نام خانوادگی</code> وارد کنید:</p>
+                            <textarea id="bulkStudentsTextarea" rows="3" placeholder="1004 | 4411 | زهرا کاظمی&#10;1005 | 5522 | علی محمدی"
+                                class="w-full p-2 border border-slate-300 rounded-lg text-xs"></textarea>
+                            <button type="button" onclick="importBulkStudentsList()"
+                                class="bg-sanjesh-navy text-white font-bold px-4 py-1.5 rounded-lg cursor-pointer">
+                                ثبت گروهی داوطلبان
+                            </button>
+                        </div>
+                    </details>
                 </div>
 
                 <!-- جدول رتبه‌بندی و کارنامه‌ها -->
                 <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-3">
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">
-                            جدول رتبه‌بندی و وضعیت پاسخ‌برگ‌های داوطلبان (<span id="studentsCountBadge" class="ltr-num">0</span> نفر)
+                            جدول رتبه‌بندی و کارنامه داوطلبان (<span id="studentsCountBadge" class="ltr-num">0</span> نفر)
                         </h3>
                         <input type="text" id="studentSearchInput" oninput="renderAdminStudentsList()"
                             placeholder="جستجو بر اساس نام یا شماره داوطلبی..."
@@ -640,72 +718,30 @@
                     </div>
                 </div>
 
-                <!-- ویرایشگر کلید ۱۵۵ سوال -->
-                <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-4">
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-3">
-                        <div>
-                            <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">مدیریت کلید ۱۵۵ سوال آزمون جامع</h3>
-                            <p class="text-xs text-slate-600 mt-0.5">
-                                کلید را به صورت یک رشته ۱۵۵ رقمی وارد کنید یا گزینه‌های هر سوال را در جدول زیر تغییر دهید.
-                            </p>
-                        </div>
-                        <button type="button" onclick="saveKeyFromEditor()"
-                            class="bg-sanjesh-navy hover:bg-sanjesh-royal text-white font-extrabold text-xs sm:text-sm py-2.5 px-5 rounded-xl shadow cursor-pointer">
-                            ذخیره کلید و محاسبه مجدد ترازها
+                <!-- باکس تولید خروجی نهایی index.html برای گیت‌هاب -->
+                <div class="bg-gradient-to-l from-blue-50 to-indigo-50 rounded-2xl border-2 border-sanjesh-navy p-5 shadow-sm space-y-4">
+                    <div>
+                        <h3 class="text-base font-black text-sanjesh-navy">انتشار نهایی روی سایت (GitHub Pages / Netlify)</h3>
+                        <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                            پس از اتمام اسکن پاسخ‌برگ‌ها و ثبت تمام داوطلبان، روی دکمه زیر کلیک کنید تا فایل کامل و خودکفای <strong class="ltr-num">index.html</strong> حاوی کلید رسمی ۱۵۵ سوال و کارنامه تمامی شرکت‌کنندگان دانلود شود. سپس این فایل را در مخزن گیت‌هاب خود جایگزین کنید تا کارنامه‌ها برای همه داوطلبان فعال شود.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <button type="button" onclick="exportStandaloneHtmlFile()"
+                            class="bg-sanjesh-navy hover:bg-sanjesh-royal text-white font-black text-xs sm:text-sm py-3.5 px-6 rounded-xl shadow-lg transition cursor-pointer inline-flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                            <span>دانلود فایل نهایی index.html برای آپلود در گیت‌هاب</span>
+                        </button>
+                        <button type="button" onclick="exportBackupJson()"
+                            class="bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 font-bold text-xs py-3.5 px-4 rounded-xl transition cursor-pointer">
+                            دانلود پشتیبان داده‌ها (JSON)
                         </button>
                     </div>
-
-                    <div class="bg-blue-50 border border-blue-200 rounded-xl p-3 space-y-2">
-                        <label class="block text-xs font-bold text-sanjesh-navy">
-                            رشته کلید ۱۵۵ سوال (تعداد کاراکتر معتبر: <span id="keyEditorCharCount" class="ltr-num text-sanjesh-royal">155</span> / 155):
-                        </label>
-                        <textarea id="keyEditorTextarea" rows="3" maxlength="155" oninput="onKeyTextareaInput()"
-                            class="w-full p-2.5 border-2 border-slate-300 rounded-xl font-mono text-xs sm:text-sm tracking-widest ltr-num text-left focus:border-sanjesh-navy focus:outline-none"></textarea>
-                        <div id="keyEditorFeedback" class="hidden text-xs font-bold"></div>
-                    </div>
-
-                    <div id="visualKeyGridContainer" class="space-y-4"></div>
+                    <div id="exportStatusFeedback" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-3"></div>
                 </div>
-            </div>
-
-            <!-- تب ۴: پشتیبان‌گیری و انتشار نهایی روی گیت‌هاب -->
-            <div id="adminTabContent_export" class="hidden bg-white rounded-2xl border border-slate-300 p-5 shadow-sm space-y-4">
-                <div class="border-b border-slate-200 pb-3">
-                    <h3 class="text-base font-black text-sanjesh-navy">پشتیبان‌گیری و تولید فایل نهایی index.html برای GitHub Pages</h3>
-                    <p class="text-xs text-slate-600 mt-1">
-                        تمام اطلاعات شما به‌صورت خودکار در حافظه مرورگر ذخیره می‌شود. پس از اتمام تصحیح برگه‌ها، با دانلود فایل نهایی زیر و آپلود آن در مخزن گیت‌هاب، کارنامه‌ها برای همه داوطلبان فعال می‌شود.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div class="font-black text-sanjesh-navy text-sm mb-1">۱. تولید فایل خودکفا و اعتبارسنجی‌شده</div>
-                        <p class="text-slate-600">سیستم قبل از دانلود، کلید ۱۵۵ سوال و لیست تمام کارنامه‌ها را اعتبارسنجی کرده و درون فایل <strong class="ltr-num">index.html</strong> جاسازی می‌کند.</p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div class="font-black text-sanjesh-navy text-sm mb-1">۲. جایگزینی در مخزن گیت‌هاب</div>
-                        <p class="text-slate-600">وارد مخزن گیت‌هاب خود شوید، گزینه <strong>Add file &gt; Upload files</strong> را بزنید، فایل جدید <strong class="ltr-num">index.html</strong> را انتخاب و <strong>Commit changes</strong> کنید.</p>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-                        <div class="font-black text-sanjesh-navy text-sm mb-1">۳. مشاهده توسط داوطلبان</div>
-                        <p class="text-slate-600">حدود ۱ دقیقه پس از آپلود، داوطلبان با وارد کردن شماره داوطلبی و رمز اختصاصی در لینک سایت، کارنامه رسمی خود را می‌بینند.</p>
-                    </div>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-3 pt-2">
-                    <button type="button" onclick="exportStandaloneHtmlFile()"
-                        class="bg-sanjesh-navy hover:bg-sanjesh-royal text-white font-black text-xs sm:text-sm py-3.5 px-6 rounded-xl shadow-lg transition cursor-pointer inline-flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
-                        </svg>
-                        <span>دانلود فایل نهایی index.html برای بارگذاری در گیت‌هاب</span>
-                    </button>
-                    <button type="button" onclick="exportBackupJson()"
-                        class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs py-3.5 px-4 rounded-xl transition cursor-pointer">
-                        دانلود فایل پشتیبان داده‌ها (JSON)
-                    </button>
-                </div>
-                <div id="exportStatusFeedback" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-3"></div>
             </div>
         </section>
 
@@ -718,7 +754,7 @@
                 </div>
                 <form id="adminAuthForm" class="space-y-3">
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">رمز عبور پنل مدیریت را وارد کنید:</label>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رمز عبور پنل مدیریت مشاور را وارد کنید:</label>
                         <input type="password" id="adminAuthPassInput" required placeholder="رمز پنل مدیریت"
                             class="w-full px-3 py-2.5 border-2 border-slate-300 rounded-xl text-center font-bold ltr-num focus:border-sanjesh-navy focus:outline-none">
                         <p id="adminAuthErrorMsg" class="hidden text-xs text-red-600 font-bold mt-1.5 text-center">رمز ورود پنل مدیریت اشتباه است.</p>
@@ -739,15 +775,16 @@
             <div>
                 © کلیه حقوق این سامانه و آزمون شبیه‌ساز متعلق به <strong class="text-amber-300">گروه مشاوره سپیده زهدی</strong> است | طراحی و تنظیم: <strong class="text-white">امیرمحمد مختاری</strong>
             </div>
-            <button type="button" onclick="openAdminAuthModal()" class="text-slate-400 hover:text-amber-300 underline cursor-pointer">
-                پنل مدیریت و تصحیح OMR
+            <button type="button" onclick="openAdminAuthModal()" class="text-slate-400 hover:text-amber-300 underline cursor-pointer font-bold">
+                پنل مدیریت مشاور
             </button>
         </div>
     </footer>
 
-    <!-- ==================== داده‌های پایه (جایگزین‌شونده در خروجی نهایی HTML) ==================== -->
+    <!-- ==================== داده‌های پایه (کلید رسمی ۱۵۵ سوال قفل‌شده) ==================== -->
     <script id="embeddedDataBlock">
-        const DEFAULT_ANSWER_KEY = "23323212312123111132321232422342222232314222431122121211331323213243122312121213221323223232242243222131331141121213311223223122121111311111222222223122212";
+        const OFFICIAL_VERIFIED_KEY = "23222112332323111131321232422342222232314222432122121211231323213223122112121233221212223232222142222131331141213314121233213111121111311111222222223122212";
+        const DEFAULT_ANSWER_KEY = "23222112332323111131321232422342222232314222432122121211231323213223122112121233221212223232222142222131331141213314121233213111121111311111222222223122212";
 
         const DEFAULT_STUDENTS_DB = [
             {
@@ -756,7 +793,7 @@
                 name: "سارا محمدی (نمونه برتر)",
                 note: "عملکرد بسیار درخشان در دفترچه اول (زیست‌شناسی) و کنترل عالی نمره منفی. برای جهش تراز به بالای ۸۰۰۰، مرور تست‌های زمان‌دار فیزیک و مثلثات پیشنهاد می‌شود.",
                 scannedSheets: ["1A", "2B", "3C"],
-                answers: "23323212312123111132321232422342222232314222431122121211331323213243122312121213221323223232242243222131331141121213311223223122121111311111222222223122212".split("").map((ch, i) => (i % 9 === 0 ? "0" : (i % 14 === 0 ? "4" : ch))).join("")
+                answers: "23222112302323411131321232402342222232314202432122121201231323213223122112021233221212223230222142222131331141213314121233213111121111311111222222223122212"
             },
             {
                 id: "1002",
@@ -764,7 +801,7 @@
                 name: "امیرحسین رضایی",
                 note: "",
                 scannedSheets: ["1A", "2B", "3C"],
-                answers: "23123202314123101132121232022342122230314222431022123211330323213203122312121203221323223202242243222101331141121213310223223122120111311111222222023122212"
+                answers: "23122102334323101131121232022342122230314222432022123211230323213203122112121203221212223202222142222101331141213314120233213111121101311111222222023122212"
             },
             {
                 id: "1003",
@@ -772,17 +809,19 @@
                 name: "نگین کریمی",
                 note: "",
                 scannedSheets: ["1A", "2B", "3C"],
-                answers: "23321212312123011132321432422342222032314222431122141211331323203243122312123213221323223232240243222131331141121213311223203122121111311111222222223122212"
+                answers: "23221112332323011131321432422342222032314222432122141211231323203223122112123233221212223232220142222131331141213314121233203111121111311111222222223122212"
             }
         ];
     </script>
 
     <!-- ==================== منطق کامل برنامه و موتور OMR ضدخطا ==================== -->
     <script>
-        const STORAGE_KEY_ANSWERS = "zohdi_omr_key_v3";
-        const STORAGE_KEY_STUDENTS = "zohdi_omr_students_v3";
+        const STORAGE_KEY_ANSWERS = "zohdi_omr_official_key_v4";
+        const STORAGE_KEY_STUDENTS = "zohdi_omr_students_v4";
 
-        let ANSWER_KEY = localStorage.getItem(STORAGE_KEY_ANSWERS) || DEFAULT_ANSWER_KEY;
+        const savedKey = localStorage.getItem(STORAGE_KEY_ANSWERS);
+        let ANSWER_KEY = (savedKey && savedKey.length === 155) ? savedKey : DEFAULT_ANSWER_KEY;
+
         let STUDENTS_DB = [];
         try {
             const saved = localStorage.getItem(STORAGE_KEY_STUDENTS);
@@ -808,9 +847,6 @@
         ];
 
         // مختصات استاندارد نرمال‌شده (1000x1414) قفل‌شده بین پاسخ‌برگ چاپی و موتور OMR
-        // ۴ مارکر مربعی مشکی گوشه در مراکز: TL(60,60), TR(940,60), BR(940,1354), BL(60,1354) با حاشیه سفید محافظ (Quiet Zone)
-        // مارکرهای شناسایی خودکار نوع برگه (Sheet ID Bits) در بالای کادر:
-        // بیت 1 در (345, 112) و بیت 2 در (375, 112) -> 1A: [1,0] | 2B: [0,1] | 3C: [1,1]
         const SHEET_LAYOUTS = {
             "1A": {
                 code: "1A",
@@ -857,7 +893,7 @@
         // ==================== موتور محاسبات علمی سازمان سنجش ====================
         function evaluateSingleStudent(student) {
             const ans = (student.answers || "").padEnd(155, "0");
-            const key = (ANSWER_KEY || "").padEnd(155, "1");
+            const key = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1");
             const subjects = {};
             let totalCorrect = 0, totalWrong = 0, totalDouble = 0, totalBlank = 0;
 
@@ -892,6 +928,7 @@
                     correct,
                     wrong,
                     double: dbl,
+                    effectiveWrong,
                     blank,
                     total,
                     pct: rawPct
@@ -920,7 +957,6 @@
                 const variance = n > 1 ? pcts.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / n : 0;
                 let sd = Math.sqrt(variance);
 
-                // جلوگیری کامل از NaN در حالت تک‌شرکت‌کننده یا تساوی کامل درصدها
                 let baselineMean = mean;
                 if (n <= 1 || !isFinite(sd) || sd < 0.001) {
                     baselineMean = n === 1 ? 35 : mean;
@@ -1020,6 +1056,7 @@
             SUBJECTS_META.forEach((sub, idx) => {
                 const d = st.subjects[sub.key];
                 const pctColor = d.pct < 0 ? "text-red-600" : "text-sanjesh-emerald";
+                const dblTag = d.double > 0 ? ` <span class="text-[10px] text-amber-700">(${d.double} دوگانه)</span>` : "";
                 const tr = document.createElement("tr");
                 tr.innerHTML = `
                     <td class="font-bold">${idx + 1}</td>
@@ -1027,8 +1064,7 @@
                     <td class="font-bold">${sub.coef}</td>
                     <td class="font-bold">${d.total}</td>
                     <td class="font-bold text-emerald-700">${d.correct}</td>
-                    <td class="font-bold text-red-600">${d.wrong}</td>
-                    <td class="font-bold text-amber-600">${d.double}</td>
+                    <td class="font-bold text-red-600">${d.effectiveWrong}${dblTag}</td>
                     <td class="font-bold text-slate-500">${d.blank}</td>
                     <td class="font-black ${pctColor}"><span class="ltr-num">${d.pct.toFixed(2)}%</span></td>
                     <td class="font-semibold text-slate-700"><span class="ltr-num">${d.meanPct.toFixed(2)}%</span></td>
@@ -1038,13 +1074,13 @@
                 tbody.appendChild(tr);
             });
 
-            // تحلیل افت انرژی بین دفترچه‌های A، B و C به همراه نوار گرافیکی
+            // تحلیل مدیریت زمان و افت انرژی بین دفترچه A (1-45)، B (46-110) و C (111-155)
             const energyBox = document.getElementById("bookletEnergyContainer");
             energyBox.innerHTML = "";
             const booklets = [
-                { code: "1A", title: "دفترچه ۱ (A) — زیست‌شناسی", subKeys: ["zist"], time: "۴۵ دقیقه" },
-                { code: "2B", title: "دفترچه ۲ (B) — فیزیک و شیمی", subKeys: ["fizik", "shimi"], time: "۷۵ دقیقه" },
-                { code: "3C", title: "دفترچه ۳ (C) — ریاضی و زمین", subKeys: ["riazi", "zamin"], time: "۶۰ دقیقه" }
+                { code: "1A", title: "دفترچه A (سوالات ۱–۴۵) — زیست‌شناسی", subKeys: ["zist"], time: "۴۵ دقیقه" },
+                { code: "2B", title: "دفترچه B (سوالات ۴۶–۱۱۰) — فیزیک و شیمی", subKeys: ["fizik", "shimi"], time: "۷۵ دقیقه" },
+                { code: "3C", title: "دفترچه C (سوالات ۱۱۱–۱۵۵) — ریاضی و زمین", subKeys: ["riazi", "zamin"], time: "۶۰ دقیقه" }
             ];
 
             booklets.forEach(bk => {
@@ -1062,9 +1098,9 @@
                 const card = document.createElement("div");
                 card.className = "bg-white border border-slate-300 rounded-lg p-2.5 text-xs space-y-1.5";
                 card.innerHTML = `
-                    <div class="font-black text-sanjesh-navy flex justify-between">
+                    <div class="font-black text-sanjesh-navy flex justify-between gap-1">
                         <span>${bk.title}</span>
-                        <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded text-slate-600">${bk.time}</span>
+                        <span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded text-slate-600 shrink-0">${bk.time}</span>
                     </div>
                     <div class="flex justify-between text-[11px] font-bold">
                         <span>درصد دفترچه: <strong class="ltr-num ${bkPct < 0 ? 'text-red-600' : 'text-sanjesh-emerald'}">${bkPct.toFixed(1)}%</strong></span>
@@ -1074,7 +1110,7 @@
                         <div class="h-full ${bkPct < 0 ? 'bg-red-500' : 'bg-sanjesh-emerald'}" style="width: ${clampedBar}%"></div>
                     </div>
                     <div class="text-[11px] text-slate-600">
-                        صحیح: <strong class="text-emerald-700">${c}</strong> | غلط: <strong class="text-red-600">${w}</strong> | دوگانه: <strong class="text-amber-600">${d}</strong> | نزده: <strong>${b}</strong>
+                        صحیح: <strong class="text-emerald-700">${c}</strong> | غلط: <strong class="text-red-600">${w + d}</strong> | نزده: <strong>${b}</strong>
                     </div>
                 `;
                 energyBox.appendChild(card);
@@ -1086,14 +1122,14 @@
             const qContainer = document.getElementById("repQuestionGridContainer");
             qContainer.innerHTML = "";
             const ans = (st.answers || "").padEnd(155, "0");
-            const key = (ANSWER_KEY || "").padEnd(155, "1");
+            const key = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1");
 
             SUBJECTS_META.forEach(sub => {
                 const block = document.createElement("div");
                 block.innerHTML = `
                     <div class="bg-sanjesh-light border border-sanjesh-border px-2.5 py-1 rounded text-xs font-extrabold text-sanjesh-navy mb-2 flex justify-between">
                         <span>${sub.name} — ${sub.bookletName} (سوالات ${sub.start} تا ${sub.end})</span>
-                        <span>صحیح: ${st.subjects[sub.key].correct} | غلط: ${st.subjects[sub.key].wrong} | دوگانه: ${st.subjects[sub.key].double} | نزده: ${st.subjects[sub.key].blank}</span>
+                        <span>صحیح: ${st.subjects[sub.key].correct} | غلط: ${st.subjects[sub.key].effectiveWrong} | نزده: ${st.subjects[sub.key].blank}</span>
                     </div>
                 `;
                 const grid = document.createElement("div");
@@ -1166,7 +1202,7 @@
         }
 
         function switchAdminTab(tab) {
-            ["sheets", "omr", "students", "export"].forEach(t => {
+            ["sheets", "omr", "key", "students"].forEach(t => {
                 document.getElementById("adminTabContent_" + t).classList.add("hidden");
                 const btn = document.getElementById("adminTabBtn_" + t);
                 btn.classList.remove("bg-sanjesh-navy", "text-white");
@@ -1178,10 +1214,8 @@
             active.classList.add("bg-sanjesh-navy", "text-white");
 
             if (tab === "sheets") renderCalibratedSheetsTab();
-            if (tab === "students") {
-                renderAdminStudentsList();
-                initKeyEditor();
-            }
+            if (tab === "key") initKeyEditor();
+            if (tab === "students") renderAdminStudentsList();
         }
 
         // ==================== موتور بینایی ماشین OMR فوق‌دقیق ضدخطا ====================
@@ -1191,16 +1225,16 @@
         const magnifierCanvas = document.getElementById("magnifierCanvas");
         const magCtx = magnifierCanvas.getContext("2d");
 
-        let batchFilesQueue = [];         // آرایه تصاویر بارگذاری‌شده در حالت Batch
+        let batchFilesQueue = [];
         let currentBatchIdx = -1;
         let omrSourceImage = null;
-        let omrCorners = null;            // [{x,y}, {x,y}, {x,y}, {x,y}] -> TL, TR, BR, BL
+        let omrCorners = null;
         let draggingCornerIdx = -1;
         let omrRectifiedCanvas = null;
         let omrViewMode = "rectified";
         let activeResolvedSheetCode = "1A";
-        let currentScannedAnswers = {};   // { qNum: "0"|"1"|"2"|"3"|"4"|"9" }
-        let currentSuspectQuestions = {}; // { qNum: reasonText }
+        let currentScannedAnswers = {};
+        let currentSuspectQuestions = {};
 
         document.getElementById("omrBatchUpload").addEventListener("change", function(e) {
             const files = Array.from(e.target.files || []);
@@ -1254,12 +1288,10 @@
             document.getElementById("btnRunOmrProcess").disabled = false;
             document.getElementById("omrSaveFeedback").classList.add("hidden");
 
-            // تشخیص خودکار ۴ مارکر مشکی گوشه با فیلتر حاشیه سفید محافظ (Quiet Zone)
             omrCorners = detectFourFiducialCorners(img);
             processCurrentOmrImage();
         }
 
-        // تشخیص دقیق ۴ مارکر مربعی سیاه با بررسی کنتراست هسته سیاه نسبت به حاشیه سفید اطراف
         function detectFourFiducialCorners(img) {
             const scaleW = 450;
             const scaleH = Math.round((img.height / img.width) * scaleW);
@@ -1278,8 +1310,8 @@
             function findQuadFiducial(x0, x1, y0, y1, cornerX, cornerY) {
                 let bestMetric = -Infinity;
                 let bestPt = { x: cornerX, y: cornerY };
-                const innerR = 4; // هسته مربع سیاه
-                const outerR = 8; // حاشیه سفید محافظ (Quiet Zone)
+                const innerR = 4;
+                const outerR = 8;
 
                 for (let y = y0 + outerR; y < y1 - outerR; y += 2) {
                     for (let x = x0 + outerR; x < x1 - outerR; x += 2) {
@@ -1303,7 +1335,6 @@
                         const ringMean = ringSum / ringCnt;
                         const contrast = ringMean - innerMean;
 
-                        // مارکر معتبر باید هسته بسیار تیره و حاشیه سفید روشن داشته باشد
                         if (innerMean < 105 && contrast > 75) {
                             const distToCorner = Math.hypot(x - cornerX, y - cornerY);
                             const metric = contrast * 2.5 - distToCorner * 0.4;
@@ -1315,7 +1346,6 @@
                     }
                 }
 
-                // پالایش مرکز ثقل (Sub-pixel Centroid Refinement) اطراف نقطه یافت‌شده
                 let sumX = 0, sumY = 0, wSum = 0;
                 for (let dy = -6; dy <= 6; dy++) {
                     for (let dx = -6; dx <= 6; dx++) {
@@ -1343,10 +1373,10 @@
             const qw = Math.floor(scaleW * 0.35);
             const qh = Math.floor(scaleH * 0.35);
             return [
-                findQuadFiducial(0, qw, 0, qh, 0, 0),                                       // TL
-                findQuadFiducial(scaleW - qw, scaleW, 0, qh, scaleW, 0),                     // TR
-                findQuadFiducial(scaleW - qw, scaleW, scaleH - qh, scaleH, scaleW, scaleH),  // BR
-                findQuadFiducial(0, qw, scaleH - qh, scaleH, 0, scaleH)                      // BL
+                findQuadFiducial(0, qw, 0, qh, 0, 0),
+                findQuadFiducial(scaleW - qw, scaleW, 0, qh, scaleW, 0),
+                findQuadFiducial(scaleW - qw, scaleW, scaleH - qh, scaleH, scaleW, scaleH),
+                findQuadFiducial(0, qw, scaleH - qh, scaleH, 0, scaleH)
             ];
         }
 
@@ -1406,7 +1436,6 @@
                 0, 0, mw, mh
             );
 
-            // خط نشانه‌گر دقیق مرکز ذره‌بین
             magCtx.strokeStyle = "#ef4444";
             magCtx.lineWidth = 1.5;
             magCtx.beginPath();
@@ -1459,7 +1488,6 @@
             }
         });
 
-        // حل معادله هموگرافی 3x3 برای تبدیل پرسپکتیو دقیق
         function computeHomography(srcPts, dstPts) {
             const A = [];
             const B = [];
@@ -1516,7 +1544,6 @@
             sctx.drawImage(omrSourceImage, 0, 0);
             const srcData = sctx.getImageData(0, 0, srcW, srcH).data;
 
-            // بوم صاف‌شده استاندارد 1000x1414 با نمونه‌برداری دوخطی (Bilinear Interpolation)
             const W = 1000, H = 1414;
             const rectCanvas = document.createElement("canvas");
             rectCanvas.width = W;
@@ -1566,7 +1593,6 @@
             }
             rctx.putImageData(rectImg, 0, 0);
 
-            // نمونه‌برداری هوشمند از ۶۵٪ ناحیه مرکزی بیضی + نرمال‌سازی روشنایی کاغذ اطراف (Local Background Subtraction)
             function measureBubbleCoreFill(cx, cy, rx, ry) {
                 let coreSum = 0, coreCount = 0;
                 let bgSamples = [];
@@ -1580,7 +1606,6 @@
                         const normDistSq = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry);
                         const val = grayGrid[py * W + px];
 
-                        // فقط ۶۵٪ مرکز بیضی (حذف کامل اثر خط دور بیضی و عدد چاپی کوچک)
                         if (normDistSq <= 0.42) {
                             coreSum += val;
                             coreCount++;
@@ -1591,18 +1616,15 @@
                 }
 
                 const coreMean = coreCount ? coreSum / coreCount : 255;
-                // استفاده از صدک ۷۵ روشنایی اطراف برای حذف اثر خطوط جدول مجاور
                 bgSamples.sort((a, b) => a - b);
                 const localPaperBg = bgSamples.length
                     ? bgSamples[Math.floor(bgSamples.length * 0.75)]
                     : 245;
 
-                // شاخص پرشدگی نرمال‌شده بین 0 تا 1
                 const fillRatio = (localPaperBg - coreMean) / Math.max(70, localPaperBg);
                 return Math.max(0, Math.min(1, fillRatio));
             }
 
-            // تشخیص خودکار نوع پاسخ‌برگ (1A, 2B, 3C) از روی دو مربع کد بالای برگه
             const manualChoice = document.getElementById("omrSheetSelector").value;
             if (manualChoice === "AUTO") {
                 const bit1 = measureBubbleCoreFill(345, 112, 11, 11) > 0.35 ? 1 : 0;
@@ -1618,7 +1640,6 @@
             const layout = SHEET_LAYOUTS[activeResolvedSheetCode];
             document.getElementById("detectedSheetTypeLabel").textContent = `نوع دفترچه شناسایی‌شده: ${layout.title}`;
 
-            // ۱. قرائت کد داوطلبی ۴ رقمی حبابی
             let detectedId = "";
             const idCfg = layout.idGrid;
             for (let col = 0; col < 4; col++) {
@@ -1643,15 +1664,12 @@
                 rctx.stroke();
             }
 
-            // ۲. قرائت حباب‌های سوالات با آستانه دوگانه (قطعی vs مشکوک)
-            // FILL_CONFIDENT >= 0.34 (کاملاً پرشده)
-            // 0.20 <= FILL_SUSPECT < 0.34 (ناحیه مرزی / کمرنگ / پاک‌شدگی ناقص -> نیازمند تایید سریع)
             const FILL_CONFIDENT = 0.34;
             const FILL_SUSPECT = 0.20;
 
             currentScannedAnswers = {};
             currentSuspectQuestions = {};
-            const keyStr = (ANSWER_KEY || "").padEnd(155, "1");
+            const keyStr = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1");
 
             layout.columns.forEach(col => {
                 for (let q = col.qStart; q <= col.qEnd; q++) {
@@ -1676,7 +1694,7 @@
                             currentSuspectQuestions[q] = "احتمال پاک‌شدگی ناقص در گزینه دیگر";
                         }
                     } else if (confidentOpts.length > 1) {
-                        status = "9"; // دوگانه قطعی
+                        status = "9";
                     } else if (suspectOpts.length === 1) {
                         status = suspectOpts[0].opt;
                         currentSuspectQuestions[q] = "مداد کمرنگ (نیازمند تایید)";
@@ -1687,9 +1705,7 @@
 
                     currentScannedAnswers[q] = status;
 
-                    // رسم لایه تایید بصری روی تصویر
                     if (currentSuspectQuestions[q]) {
-                        // حلقه زرد ضخیم دور سوال مشکوک
                         optMetrics.filter(m => m.fill >= FILL_SUSPECT).forEach(m => {
                             rctx.strokeStyle = "#f59e0b";
                             rctx.lineWidth = 3.5;
@@ -1783,9 +1799,8 @@
 
         function updateScannedSummaryAndReviewStrip() {
             const layout = SHEET_LAYOUTS[activeResolvedSheetCode];
-            const keyStr = (ANSWER_KEY || "").padEnd(155, "1");
+            const keyStr = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1");
 
-            // به‌روزرسانی باکس هشدار سوالات مشکوک
             const suspectKeys = Object.keys(currentSuspectQuestions);
             const suspectBox = document.getElementById("suspectQuestionsAlertBox");
             const suspectChips = document.getElementById("suspectQuestionsChips");
@@ -1801,7 +1816,7 @@
                     chip.type = "button";
                     chip.className = "bg-white border-2 border-amber-500 text-amber-950 font-extrabold text-[11px] px-2.5 py-1 rounded-lg cursor-pointer suspect-pulse";
                     chip.title = currentSuspectQuestions[q];
-                    chip.innerHTML = `سوال ${q}: گزینه ${u === "9" ? "دوگانه" : u} <span class="text-[9px] text-amber-700">(کلیک اصلاح)</span>`;
+                    chip.innerHTML = `سوال ${q}: گزینه ${u === "9" ? "دوگانه" : u} <span class="text-[9px] text-amber-700">(کلیک تایید/تغییر)</span>`;
                     chip.onclick = function() {
                         const nextIdx = (cycleOrder.indexOf(currentScannedAnswers[q] || "0") + 1) % cycleOrder.length;
                         currentScannedAnswers[q] = cycleOrder[nextIdx];
@@ -1814,7 +1829,6 @@
                 suspectBox.classList.add("hidden");
             }
 
-            // خلاصه دروس مربوط به این برگه
             const relevantSubs = SUBJECTS_META.filter(s => s.sheet === activeResolvedSheetCode);
             const sumDiv = document.getElementById("scannedSheetSummaryContent");
             sumDiv.innerHTML = "";
@@ -1841,7 +1855,6 @@
                 sumDiv.appendChild(row);
             });
 
-            // نوار اصلاح سریع تمام سوالات برگه
             const strip = document.getElementById("scannedQuestionsReviewStrip");
             strip.innerHTML = "";
             const cycleOrder = ["0", "1", "2", "3", "4", "9"];
@@ -1915,11 +1928,10 @@
 
             persistToLocalStorage();
             const fb = document.getElementById("omrSaveFeedback");
-            fb.textContent = `نتایج پاسخ‌برگ ${activeResolvedSheetCode} برای «${student.name}» (شماره ${student.id}) با موفقیت ذخیره شد و رتبه‌ها به‌روز شدند.`;
+            fb.textContent = `نتایج پاسخ‌برگ ${activeResolvedSheetCode} برای «${student.name}» (شماره ${student.id}) با موفقیت در کارنامه ثبت شد.`;
             fb.classList.remove("hidden");
         }
 
-        // تولید تصویر نمونه اسکن‌شده با کجی ۲.۵ درجه و حباب کمرنگ برای تست واقعی سیستم ضدخطا
         function generateSyntheticTestSheet(sheetCode) {
             document.getElementById("omrSheetSelector").value = "AUTO";
             const layout = SHEET_LAYOUTS[sheetCode];
@@ -1932,13 +1944,11 @@
             ctx.fillStyle = "#ffffff";
             ctx.fillRect(0, 0, 1000, 1414);
 
-            // ۴ مارکر مربعی مشکی گوشه با حاشیه سفید محافظ
             ctx.fillStyle = "#000000";
             [[60, 60], [940, 60], [940, 1354], [60, 1354]].forEach(([mx, my]) => {
                 ctx.fillRect(mx - 18, my - 18, 36, 36);
             });
 
-            // مارکرهای تشخیص خودکار نوع دفترچه
             if (layout.bits[0]) ctx.fillRect(345 - 11, 112 - 11, 22, 22);
             if (layout.bits[1]) ctx.fillRect(375 - 11, 112 - 11, 22, 22);
 
@@ -1954,7 +1964,6 @@
             ctx.fillStyle = "#334155";
             ctx.fillText(layout.title, 520, 158);
 
-            // شبکه کد داوطلبی ۴ رقمی (مثلاً 1004)
             const demoDigits = ["1", "0", "0", "4"];
             const idCfg = layout.idGrid;
             for (let col = 0; col < 4; col++) {
@@ -1974,8 +1983,7 @@
                 }
             }
 
-            // شبکه سوالات (شامل صحیح، غلط، نزده، دوگانه و ۲ سوال کمرنگ برای تست سیستم هشدار مشکوک)
-            const keyStr = (ANSWER_KEY || "").padEnd(155, "1");
+            const keyStr = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1");
             layout.columns.forEach(col => {
                 for (let q = col.qStart; q <= col.qEnd; q++) {
                     const rowIdx = q - col.qStart;
@@ -2000,7 +2008,6 @@
                             ctx.fillStyle = "#18181b";
                             ctx.fill();
                         } else if ((q === layout.qStart + 6 || q === layout.qStart + 21) && opt === k) {
-                            // مداد کمرنگ در ناحیه مرزی برای تست هشدار زرد
                             ctx.fillStyle = "#9ca3af";
                             ctx.fill();
                             ctx.strokeStyle = "#334155";
@@ -2021,7 +2028,6 @@
                 }
             });
 
-            // اعمال چرخش ۲.۵ درجه روی پس‌زمینه اسکنر
             const tilted = document.createElement("canvas");
             tilted.width = 1100;
             tilted.height = 1520;
@@ -2044,13 +2050,11 @@
             const layout = SHEET_LAYOUTS[sheetCode];
             let svg = `<svg viewBox="0 0 1000 1414" class="w-full bg-white shadow border border-slate-400 block">
                 <rect x="0" y="0" width="1000" height="1414" fill="#ffffff"/>
-                <!-- ۴ مارکر مربعی مشکی گوشه با حاشیه سفید محافظ -->
                 <rect x="42" y="42" width="36" height="36" fill="#000000"/>
                 <rect x="922" y="42" width="36" height="36" fill="#000000"/>
                 <rect x="922" y="1336" width="36" height="36" fill="#000000"/>
                 <rect x="42" y="1336" width="36" height="36" fill="#000000"/>
 
-                <!-- مارکرهای تشخیص خودکار نوع دفترچه -->
                 ${layout.bits[0] ? '<rect x="334" y="101" width="22" height="22" fill="#000000"/>' : '<rect x="334" y="101" width="22" height="22" fill="none" stroke="#94a3b8" stroke-width="1"/>'}
                 ${layout.bits[1] ? '<rect x="364" y="101" width="22" height="22" fill="#000000"/>' : '<rect x="364" y="101" width="22" height="22" fill="none" stroke="#94a3b8" stroke-width="1"/>'}
 
@@ -2136,7 +2140,95 @@
             setTimeout(() => { win.focus(); win.print(); }, 400);
         }
 
-        // ==================== مدیریت لیست داوطلبان و کلید ۱۵۵ سوال ====================
+        // ==================== مدیریت کلید ۱۵۵ سوال ====================
+        function initKeyEditor() {
+            const ta = document.getElementById("keyEditorTextarea");
+            ta.value = ANSWER_KEY;
+            document.getElementById("keyEditorCharCount").textContent = ANSWER_KEY.length;
+            renderVisualKeyGrid();
+        }
+
+        function resetToOfficialVerifiedKey() {
+            ANSWER_KEY = OFFICIAL_VERIFIED_KEY;
+            persistToLocalStorage();
+            initKeyEditor();
+            renderAdminStudentsList();
+            const fb = document.getElementById("keyEditorFeedback");
+            fb.textContent = "کلید رسمی و بازبینی‌شده ۱۵۵ سوال (مطابق هر سه دفترچه) با موفقیت بازنشانی و قفل شد.";
+            fb.className = "text-xs font-bold text-emerald-700";
+            fb.classList.remove("hidden");
+        }
+
+        function onKeyTextareaInput() {
+            const ta = document.getElementById("keyEditorTextarea");
+            const clean = ta.value.replace(/[^1-4]/g, "");
+            ta.value = clean;
+            document.getElementById("keyEditorCharCount").textContent = clean.length;
+            if (clean.length === 155) {
+                ANSWER_KEY = clean;
+                renderVisualKeyGrid();
+            }
+        }
+
+        function renderVisualKeyGrid() {
+            const container = document.getElementById("visualKeyGridContainer");
+            container.innerHTML = "";
+            const keyArr = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1").split("");
+
+            SUBJECTS_META.forEach(sub => {
+                const sec = document.createElement("div");
+                sec.className = "border border-slate-300 rounded-xl p-3 bg-slate-50/60";
+                sec.innerHTML = `<div class="text-xs font-black text-sanjesh-navy mb-2">${sub.name} (سوالات ${sub.start} تا ${sub.end})</div>`;
+
+                const grid = document.createElement("div");
+                grid.className = "grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-1.5 text-[11px]";
+
+                for (let q = sub.start; q <= sub.end; q++) {
+                    const currentOpt = keyArr[q - 1];
+                    const item = document.createElement("div");
+                    item.className = "bg-white border border-slate-300 rounded-lg p-1.5 flex items-center justify-between";
+                    let btnsHtml = "";
+                    for (let o = 1; o <= 4; o++) {
+                        const active = String(o) === currentOpt;
+                        btnsHtml += `<button type="button" onclick="setSingleQuestionKey(${q}, '${o}')"
+                            class="w-4 h-4 rounded text-[10px] font-bold cursor-pointer ${active ? 'bg-sanjesh-navy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${o}</button>`;
+                    }
+                    item.innerHTML = `<span class="font-black text-slate-700 ltr-num">${q}</span><div class="flex gap-0.5">${btnsHtml}</div>`;
+                    grid.appendChild(item);
+                }
+                sec.appendChild(grid);
+                container.appendChild(sec);
+            });
+        }
+
+        function setSingleQuestionKey(qNum, opt) {
+            const arr = (ANSWER_KEY || OFFICIAL_VERIFIED_KEY).padEnd(155, "1").split("");
+            arr[qNum - 1] = opt;
+            ANSWER_KEY = arr.join("");
+            document.getElementById("keyEditorTextarea").value = ANSWER_KEY;
+            document.getElementById("keyEditorCharCount").textContent = ANSWER_KEY.length;
+            renderVisualKeyGrid();
+        }
+
+        function saveKeyFromEditor() {
+            const clean = document.getElementById("keyEditorTextarea").value.replace(/[^1-4]/g, "");
+            const fb = document.getElementById("keyEditorFeedback");
+            if (clean.length !== 155) {
+                fb.textContent = `خطا: کلید باید دقیقاً ۱۵۵ رقم بین ۱ تا ۴ باشد (طول فعلی: ${clean.length}).`;
+                fb.className = "text-xs font-bold text-red-600";
+                fb.classList.remove("hidden");
+                return;
+            }
+            ANSWER_KEY = clean;
+            persistToLocalStorage();
+            renderVisualKeyGrid();
+            renderAdminStudentsList();
+            fb.textContent = "کلید ۱۵۵ سوال ذخیره شد و تراز تمامی داوطلبان بر اساس آن به‌روزرسانی گردید.";
+            fb.className = "text-xs font-bold text-emerald-700";
+            fb.classList.remove("hidden");
+        }
+
+        // ==================== مدیریت داوطلبان و تولید خروجی نهایی index.html ====================
         document.getElementById("addStudentForm").addEventListener("submit", function(e) {
             e.preventDefault();
             const id = document.getElementById("newStudId").value.trim();
@@ -2164,6 +2256,34 @@
             this.reset();
             renderAdminStudentsList();
         });
+
+        function importBulkStudentsList() {
+            const raw = document.getElementById("bulkStudentsTextarea").value.trim();
+            if (!raw) return;
+            raw.split("\n").forEach(line => {
+                const parts = line.split("|").map(p => p.trim());
+                if (parts.length >= 3 && parts[0] && parts[1] && parts[2]) {
+                    const [id, pass, name] = parts;
+                    const existing = STUDENTS_DB.find(s => s.id === id);
+                    if (existing) {
+                        existing.pass = pass;
+                        existing.name = name;
+                    } else {
+                        STUDENTS_DB.push({
+                            id,
+                            pass,
+                            name,
+                            note: "",
+                            scannedSheets: [],
+                            answers: "0".repeat(155)
+                        });
+                    }
+                }
+            });
+            persistToLocalStorage();
+            document.getElementById("bulkStudentsTextarea").value = "";
+            renderAdminStudentsList();
+        }
 
         function renderAdminStudentsList() {
             const allRanked = computeAllRankings();
@@ -2213,83 +2333,6 @@
             renderAdminStudentsList();
         }
 
-        function initKeyEditor() {
-            const ta = document.getElementById("keyEditorTextarea");
-            ta.value = ANSWER_KEY;
-            document.getElementById("keyEditorCharCount").textContent = ANSWER_KEY.length;
-            renderVisualKeyGrid();
-        }
-
-        function onKeyTextareaInput() {
-            const ta = document.getElementById("keyEditorTextarea");
-            const clean = ta.value.replace(/[^1-4]/g, "");
-            ta.value = clean;
-            document.getElementById("keyEditorCharCount").textContent = clean.length;
-            if (clean.length === 155) {
-                ANSWER_KEY = clean;
-                renderVisualKeyGrid();
-            }
-        }
-
-        function renderVisualKeyGrid() {
-            const container = document.getElementById("visualKeyGridContainer");
-            container.innerHTML = "";
-            const keyArr = ANSWER_KEY.padEnd(155, "1").split("");
-
-            SUBJECTS_META.forEach(sub => {
-                const sec = document.createElement("div");
-                sec.className = "border border-slate-300 rounded-xl p-3 bg-slate-50/60";
-                sec.innerHTML = `<div class="text-xs font-black text-sanjesh-navy mb-2">${sub.name} (سوالات ${sub.start} تا ${sub.end})</div>`;
-
-                const grid = document.createElement("div");
-                grid.className = "grid grid-cols-3 sm:grid-cols-6 md:grid-cols-9 gap-1.5 text-[11px]";
-
-                for (let q = sub.start; q <= sub.end; q++) {
-                    const currentOpt = keyArr[q - 1];
-                    const item = document.createElement("div");
-                    item.className = "bg-white border border-slate-300 rounded-lg p-1.5 flex items-center justify-between";
-                    let btnsHtml = "";
-                    for (let o = 1; o <= 4; o++) {
-                        const active = String(o) === currentOpt;
-                        btnsHtml += `<button type="button" onclick="setSingleQuestionKey(${q}, '${o}')"
-                            class="w-4 h-4 rounded text-[10px] font-bold cursor-pointer ${active ? 'bg-sanjesh-navy text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${o}</button>`;
-                    }
-                    item.innerHTML = `<span class="font-black text-slate-700 ltr-num">${q}</span><div class="flex gap-0.5">${btnsHtml}</div>`;
-                    grid.appendChild(item);
-                }
-                sec.appendChild(grid);
-                container.appendChild(sec);
-            });
-        }
-
-        function setSingleQuestionKey(qNum, opt) {
-            const arr = ANSWER_KEY.padEnd(155, "1").split("");
-            arr[qNum - 1] = opt;
-            ANSWER_KEY = arr.join("");
-            document.getElementById("keyEditorTextarea").value = ANSWER_KEY;
-            document.getElementById("keyEditorCharCount").textContent = ANSWER_KEY.length;
-            renderVisualKeyGrid();
-        }
-
-        function saveKeyFromEditor() {
-            const clean = document.getElementById("keyEditorTextarea").value.replace(/[^1-4]/g, "");
-            const fb = document.getElementById("keyEditorFeedback");
-            if (clean.length !== 155) {
-                fb.textContent = `خطا: کلید باید دقیقاً ۱۵۵ رقم بین ۱ تا ۴ باشد (طول فعلی: ${clean.length}).`;
-                fb.className = "text-xs font-bold text-red-600";
-                fb.classList.remove("hidden");
-                return;
-            }
-            ANSWER_KEY = clean;
-            persistToLocalStorage();
-            renderVisualKeyGrid();
-            renderAdminStudentsList();
-            fb.textContent = "کلید ۱۵۵ سوال ذخیره شد و تراز تمامی داوطلبان بر اساس آن به‌روزرسانی گردید.";
-            fb.className = "text-xs font-bold text-emerald-700";
-            fb.classList.remove("hidden");
-        }
-
-        // ==================== پشتیبان‌گیری و تولید فایل نهایی index.html ====================
         function exportStandaloneHtmlFile() {
             const fb = document.getElementById("exportStatusFeedback");
             if (!ANSWER_KEY || ANSWER_KEY.length !== 155) {
@@ -2300,6 +2343,7 @@
             }
 
             const newScriptBlock = `
+        const OFFICIAL_VERIFIED_KEY = ${JSON.stringify(OFFICIAL_VERIFIED_KEY)};
         const DEFAULT_ANSWER_KEY = ${JSON.stringify(ANSWER_KEY)};
 
         const DEFAULT_STUDENTS_DB = ${JSON.stringify(STUDENTS_DB, null, 4)};
@@ -2323,7 +2367,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            fb.textContent = `فایل نهایی index.html حاوی کلید ۱۵۵ سوال و کارنامه ${STUDENTS_DB.length} داوطلب تولید و دانلود شد. اکنون می‌توانید آن را در GitHub آپلود کنید.`;
+            fb.textContent = `فایل نهایی index.html حاوی کلید رسمی ۱۵۵ سوال و کارنامه ${STUDENTS_DB.length} داوطلب تولید و دانلود شد. اکنون می‌توانید آن را در GitHub آپلود کنید.`;
             fb.className = "bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-3";
             fb.classList.remove("hidden");
         }
