@@ -1,0 +1,2368 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سامانه جامع کارت ورود به جلسه و کارنامه آزمون شبیه‌ساز کنکور سراسری — گروه مشاوره سپیده زهدی</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Tahoma', 'sans-serif'],
+                    },
+                    colors: {
+                        sanjesh: {
+                            navy: '#0f2942',
+                            slate: '#1e4e79',
+                            gold: '#d97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background-color: #f1f5f9;
+            color: #0f172a;
+        }
+        .ltr-num {
+            direction: ltr;
+            display: inline-block;
+            font-variant-numeric: tabular-nums;
+        }
+        @keyframes pulseRing {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85); }
+            50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.15); }
+        }
+        .suspect-ring {
+            animation: pulseRing 1.5s infinite;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                margin: 0 !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-sheet {
+                box-shadow: none !important;
+                border: 2px solid #0f2942 !important;
+                width: 100% !important;
+                max-width: 100% !important;
+                margin: 0 auto !important;
+                page-break-inside: avoid !important;
+            }
+            @page {
+                size: A4 portrait;
+                margin: 8mm;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- ==================== نوار بالای رسمی سامانه ==================== -->
+    <header class="bg-gradient-to-l from-[#091a32] via-[#0f2942] to-[#1e4e79] text-white border-b-4 border-amber-500 shadow-lg no-print">
+        <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-center md:text-right">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 border border-white/25 flex flex-col items-center justify-center shrink-0">
+                    <svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span class="text-[8px] font-black tracking-widest text-amber-200 mt-0.5">SANJESH</span>
+                </div>
+                <div>
+                    <h1 class="text-sm sm:text-base md:text-lg font-black leading-snug">
+                        آزمون جامع شبیه‌ساز کنکور سراسری — گروه آزمایشی علوم تجربی
+                    </h1>
+                    <p class="text-xs text-blue-100 mt-0.5">
+                        سامانه جامع صدور کارت ورود به جلسه، تصحیح هوشمند OMR و اعلام کارنامه داوطلبان
+                    </p>
+                </div>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-xl px-4 py-2 text-center shrink-0">
+                <div class="text-xs font-black text-amber-300">گروه مشاوره سپیده زهدی</div>
+                <div class="text-[11px] font-bold text-blue-100">طراحی و تنظیم: امیرمحمد مختاری</div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== بخش اصلی پورتال ==================== -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-3 sm:px-5 py-6">
+
+        <!-- نوار تب‌های اصلی (۱۰۰٪ واکنش‌گرا و بدون تداخل اسکریپت) -->
+        <nav id="mainPortalNav" class="max-w-3xl mx-auto mb-6 no-print" aria-label="منوی اصلی سامانه">
+            <div class="bg-white rounded-2xl border-2 border-slate-200 p-1.5 shadow-md grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <button type="button" id="navBtn_card" data-tab="card" onclick="switchMainTab('card')"
+                    class="py-3 px-4 rounded-xl text-xs sm:text-sm font-black bg-sanjesh-navy text-white shadow transition cursor-pointer flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-amber-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z"></path>
+                    </svg>
+                    <span>دریافت کارت ورود به جلسه</span>
+                </button>
+                <button type="button" id="navBtn_karnameh" data-tab="karnameh" onclick="switchMainTab('karnameh')"
+                    class="py-3 px-4 rounded-xl text-xs sm:text-sm font-black bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5 text-emerald-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                    <span>مشاهده کارنامه و تراز</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- ==================== تب ۱: دریافت کارت ورود به جلسه ==================== -->
+        <section id="tab-card" class="space-y-6">
+            <div class="max-w-2xl mx-auto bg-white rounded-2xl border border-slate-300 border-t-4 border-t-amber-500 shadow-lg overflow-hidden no-print">
+                <div class="bg-slate-50 border-b border-slate-200 px-5 py-4 text-center">
+                    <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 text-[11px] font-black px-3 py-0.5 rounded-full mb-1.5">
+                        صدور امن و یک‌بارمصرف کارت ورود به جلسه پیش از آزمون
+                    </span>
+                    <h2 class="text-base sm:text-lg font-black text-sanjesh-navy">دریافت کارت ورود به جلسه داوطلب</h2>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">
+                        برای دریافت کارت ورود به جلسه، <strong>نام و نام خانوادگی</strong> خود را به همراه <strong>رمز ۵ رقمی یک‌بارمصرف</strong> دریافتی از مشاور وارد نمایید.
+                    </p>
+                </div>
+
+                <form id="formAdmissionLookup" class="p-5 space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="inpCardStudentName" class="block text-xs font-bold text-slate-700 mb-1">نام و نام خانوادگی داوطلب:</label>
+                            <input type="text" id="inpCardStudentName" required autocomplete="off"
+                                placeholder="مثلاً: علی رضایی"
+                                class="w-full px-3.5 py-2.5 text-sm font-bold border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-slate transition">
+                        </div>
+                        <div>
+                            <label for="inpCardOneTimeCode" class="block text-xs font-bold text-slate-700 mb-1">رمز ۵ رقمی یک‌بارمصرف دریافت کارت:</label>
+                            <input type="text" id="inpCardOneTimeCode" required maxlength="5" inputmode="numeric" autocomplete="off"
+                                placeholder="رمز ۵ رقمی دریافتی از مشاور"
+                                class="w-full px-3.5 py-2.5 text-center text-sm font-black tracking-widest border-2 border-amber-400 bg-amber-50/30 rounded-xl focus:outline-none focus:border-sanjesh-navy transition ltr-num">
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-sanjesh-navy hover:bg-sanjesh-slate text-white font-black text-xs sm:text-sm py-3 px-6 rounded-xl shadow transition cursor-pointer">
+                        بررسی امنیتی و صدور کارت ورود به جلسه
+                    </button>
+
+                    <div id="boxCardLookupError" class="hidden bg-red-50 border border-red-300 text-red-700 text-xs font-bold rounded-xl p-3 text-center leading-relaxed"></div>
+                </form>
+            </div>
+
+            <!-- کانتینر کارت ورود به جلسه صادرشده -->
+            <div id="admissionCardResultWrap" class="hidden max-w-4xl mx-auto space-y-4">
+                <div class="bg-white rounded-xl border border-slate-300 p-3 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-emerald-700">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                        <span>کارت ورود به جلسه صادر شد. حتماً تصویر کارت را در گوشی خود ذخیره کنید.</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="downloadAdmissionCardPng()"
+                            class="bg-amber-600 hover:bg-amber-700 text-white font-black text-xs sm:text-sm py-2 px-4 rounded-xl shadow transition cursor-pointer flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                            </svg>
+                            <span>ذخیره تصویر کارت (PNG)</span>
+                        </button>
+                        <button type="button" onclick="window.print()"
+                            class="bg-sanjesh-navy hover:bg-sanjesh-slate text-white font-black text-xs sm:text-sm py-2 px-4 rounded-xl shadow transition cursor-pointer flex items-center gap-1.5">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path>
+                            </svg>
+                            <span>چاپ / ذخیره PDF کارت</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بدنه چاپی کارت ورود به جلسه (بدون شماره صندلی) -->
+                <div class="bg-white rounded-2xl border-2 border-sanjesh-navy p-4 sm:p-6 shadow-xl space-y-4 print-sheet">
+                    <div class="border-b-2 border-sanjesh-navy pb-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="bg-[#0f2942] text-white px-4 py-2.5 rounded-xl text-center min-w-[215px]">
+                            <div class="text-sm font-black text-amber-300">گروه مشاوره سپیده زهدی</div>
+                            <div class="text-[11px] font-bold text-blue-100 mt-0.5">طراحی و تنظیم: امیرمحمد مختاری</div>
+                        </div>
+                        <div class="text-center">
+                            <h2 class="text-base sm:text-lg font-black text-sanjesh-navy">
+                                کارت رسمی ورود به جلسه آزمون جامع شبیه‌ساز کنکور سراسری
+                            </h2>
+                            <p class="text-xs sm:text-sm font-bold text-sanjesh-slate mt-0.5">
+                                گروه آزمایشی علوم تجربی — کد ۱۵۵ سوالی (دفترچه‌های A، B و C)
+                            </p>
+                        </div>
+                        <div class="border-2 border-emerald-600 bg-emerald-50 px-3.5 py-2 rounded-xl text-center min-w-[160px]">
+                            <div class="text-[11px] text-emerald-800 font-bold">وضعیت پرونده</div>
+                            <div class="text-sm font-black text-emerald-700 mt-0.5">تایید شده ✓</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bg-sanjesh-navy text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-t-xl">
+                            ۱. مشخصات هویتی داوطلب
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse text-xs sm:text-sm text-center">
+                                <tbody>
+                                    <tr>
+                                        <th class="border border-slate-300 bg-slate-100 p-2.5 w-1/5">نام و نام خانوادگی</th>
+                                        <td class="border border-slate-300 p-2.5 w-3/10 font-black text-base text-sanjesh-navy" id="outCardName">—</td>
+                                        <th class="border border-slate-300 bg-slate-100 p-2.5 w-1/5">گروه آزمایشی</th>
+                                        <td class="border border-slate-300 p-2.5 w-3/10 font-extrabold text-sanjesh-slate">علوم تجربی (۱۵۵ سوال — ۱۸۰ دقیقه)</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- کادر طلایی کد داوطلبی، رمز کارنامه و دیاگرام حبابی -->
+                    <div class="rounded-2xl border-2 border-amber-500 bg-gradient-to-l from-amber-50 via-white to-blue-50 p-4 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-200 pb-2">
+                            <span class="text-xs sm:text-sm font-black text-sanjesh-navy">
+                                ۲. اطلاعات محرمانه داوطلب و دسترسی به سامانه کارنامه و تراز
+                            </span>
+                            <span class="text-[11px] font-bold bg-amber-500 text-white px-2.5 py-0.5 rounded-full">
+                                این اطلاعات را تا زمان اعلام نتایج نزد خود نگه دارید
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
+                            <div class="md:col-span-7 space-y-3">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    <div class="bg-white border-2 border-sanjesh-navy rounded-xl p-3 text-center shadow-sm">
+                                        <div class="text-[11px] font-bold text-slate-500">شماره داوطلبی ۴ رقمی</div>
+                                        <div id="outCardId" class="text-2xl font-black text-sanjesh-navy tracking-widest ltr-num mt-1">—</div>
+                                        <div class="text-[10px] text-slate-500 mt-0.5">جهت درج در بالای هر ۳ پاسخ‌برگ</div>
+                                    </div>
+
+                                    <div class="bg-white border-2 border-amber-600 rounded-xl p-3 text-center shadow-sm">
+                                        <div class="text-[11px] font-bold text-slate-500">رمز ورود اختصاصی کارنامه</div>
+                                        <div id="outCardPass" class="text-xl font-black text-amber-700 tracking-wider ltr-num mt-1">—</div>
+                                        <button type="button" id="btnCopyCardPass" onclick="copyStudentReportPass()"
+                                            class="mt-1.5 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-400 text-[11px] font-extrabold px-3 py-1 rounded-lg transition cursor-pointer no-print">
+                                            کپی رمز ورود
+                                        </button>
+                                    </div>
+                                </div>
+
+                                <div class="bg-white/90 border border-slate-300 rounded-xl p-2.5 text-xs text-slate-700 leading-relaxed">
+                                    <strong>نشانی اینترنتی سامانه کارنامه و تراز:</strong>
+                                    <span class="font-mono font-bold text-sanjesh-slate ltr-num block sm:inline mt-0.5">https://experaj5-code.github.io/Amazmoon-/</span>
+                                </div>
+                            </div>
+
+                            <div class="md:col-span-5 bg-white border border-slate-300 rounded-xl p-3 flex flex-col items-center justify-center">
+                                <div class="text-[11px] font-black text-sanjesh-navy mb-1.5 text-center">
+                                    الگوی پر کردن حباب کد داوطلبی در بالای پاسخ‌برگ
+                                </div>
+                                <div id="cardMiniBubblesBox" class="flex justify-center"></div>
+                                <div class="text-[10px] text-slate-500 mt-1 text-center">
+                                    در هر ستون از چپ به راست، حباب رقم متناظر را با مداد مشکی پر کنید.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- جدول دفترچه‌ها -->
+                    <div>
+                        <div class="bg-sanjesh-slate text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-t-xl">
+                            ۳. ساختار دفترچه‌ها، محدوده بودجه‌بندی و زمان‌بندی جلسه آزمون
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="border border-slate-400 p-2">دفترچه</th>
+                                        <th class="border border-slate-400 p-2">دروس و شماره سوالات</th>
+                                        <th class="border border-slate-400 p-2">محدوده بودجه‌بندی</th>
+                                        <th class="border border-slate-400 p-2">تعداد سوال</th>
+                                        <th class="border border-slate-400 p-2">مدت پاسخ‌گویی</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="bg-white">
+                                        <td class="border border-slate-300 p-2 font-black text-sanjesh-navy">دفترچه ۱<br><span class="text-[10px] text-slate-500 ltr-num">(کد A-101)</span></td>
+                                        <td class="border border-slate-300 p-2 font-extrabold text-right pr-3">زیست‌شناسی (سوالات ۱ تا ۴۵)</td>
+                                        <td class="border border-slate-300 p-2 text-right pr-3">زیست دوازدهم فصل ۱ تا پایان فصل ۵</td>
+                                        <td class="border border-slate-300 p-2 font-bold">۴۵ سوال</td>
+                                        <td class="border border-slate-300 p-2 font-black text-emerald-700">۴۵ دقیقه</td>
+                                    </tr>
+                                    <tr class="bg-slate-50">
+                                        <td class="border border-slate-300 p-2 font-black text-sanjesh-navy">دفترچه ۲<br><span class="text-[10px] text-slate-500 ltr-num">(کد B-202)</span></td>
+                                        <td class="border border-slate-300 p-2 font-extrabold text-right pr-3">
+                                            فیزیک (سوالات ۴۶ تا ۷۵ — ۳۰ سوال)<br>
+                                            شیمی (سوالات ۷۶ تا ۱۱۰ — ۳۵ سوال)
+                                        </td>
+                                        <td class="border border-slate-300 p-2 text-right pr-3">
+                                            فیزیک دوازدهم فصل ۱ و ۲ کامل<br>
+                                            شیمی دوازدهم فصل ۱ و ۲ کامل
+                                        </td>
+                                        <td class="border border-slate-300 p-2 font-bold">۶۵ سوال</td>
+                                        <td class="border border-slate-300 p-2 font-black text-emerald-700">۷۵ دقیقه</td>
+                                    </tr>
+                                    <tr class="bg-white">
+                                        <td class="border border-slate-300 p-2 font-black text-sanjesh-navy">دفترچه ۳<br><span class="text-[10px] text-slate-500 ltr-num">(کد C-303)</span></td>
+                                        <td class="border border-slate-300 p-2 font-extrabold text-right pr-3">
+                                            ریاضی (سوالات ۱۱۱ تا ۱۴۰ — ۳۰ سوال)<br>
+                                            زمین‌شناسی (سوالات ۱۴۱ تا ۱۵۵ — ۱۵ سوال)
+                                        </td>
+                                        <td class="border border-slate-300 p-2 text-right pr-3">
+                                            تابع و مثلثات کامل پایه و دوازدهم<br>
+                                            مباحث منتخب استاندارد کنکور
+                                        </td>
+                                        <td class="border border-slate-300 p-2 font-bold">۴۵ سوال</td>
+                                        <td class="border border-slate-300 p-2 font-black text-emerald-700">۶۰ دقیقه</td>
+                                    </tr>
+                                    <tr class="bg-blue-50 font-black text-sanjesh-navy">
+                                        <td colspan="3" class="border border-slate-300 p-2 text-left pl-4">مجموع کل آزمون جامع شبیه‌ساز کنکور تجربی:</td>
+                                        <td class="border border-slate-300 p-2">۱۵۵ سوال</td>
+                                        <td class="border border-slate-300 p-2">۱۸۰ دقیقه</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- مقررات و راهنما -->
+                    <div class="bg-slate-50 border border-slate-300 rounded-xl p-3.5 space-y-2 text-xs text-slate-800 leading-relaxed">
+                        <div class="font-black text-sanjesh-navy border-b border-slate-300 pb-1">
+                            ۴. توضیحات و مقررات مهم جلسه آزمون و نحوه دریافت کارنامه
+                        </div>
+                        <ol class="list-decimal list-inside space-y-1.5 pr-1">
+                            <li>به همراه داشتن این کارت (چاپی یا فایل تصویری در گوشی)، کارت شناسایی معتبر، <strong>مداد مشکی نرم (HB یا B2)</strong>، پاک‌کن نرم و مدادتراش الزامی است.</li>
+                            <li>آزمون دارای نمره منفی است: هر پاسخ صحیح <strong>۳+ امتیاز</strong> و هر <strong>۳ پاسخ غلط</strong> یک پاسخ صحیح را خنثی می‌کند (ضریب منفی ۳۳/۳٪). علامت زدن بیش از یک گزینه غلط محسوب می‌شود.</li>
+                            <li>در ابتدای هر دفترچه، درج دقیق <strong>شماره داوطلبی ۴ رقمی</strong> و پر کردن کامل حباب‌های مربوط به آن در کادر بالای پاسخ‌برگ الزامی است.</li>
+                            <li class="text-sanjesh-navy font-semibold">
+                                <strong>نحوه دریافت کارنامه و تراز:</strong> پس از برگزاری آزمون و اسکن پاسخ‌برگ‌ها، وارد تب <strong>«مشاهده کارنامه و تراز»</strong> شوید و با <strong>شماره داوطلبی</strong> و <strong>رمز ورود اختصاصی</strong> درج‌شده روی این کارت، کارنامه علمی خود شامل درصد خام هر درس، تراز کنکور (<span class="ltr-num font-bold">5000 + 1000Z</span> با ضرایب واقعی تجربی: زیست ۱۲، شیمی ۹، فیزیک ۷، ریاضی ۷، زمین ۱)، رتبه کل و تحلیل عملکرد را دریافت نمایید.
+                            </li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== تب ۲: مشاهده کارنامه و تراز ==================== -->
+        <section id="tab-karnameh" class="hidden space-y-6">
+
+            <!-- باکس ورود داوطلب به کارنامه -->
+            <div id="karnamehLoginCard" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-300 border-t-4 border-t-sanjesh-navy shadow-xl overflow-hidden">
+                <div class="bg-blue-50 border-b border-blue-200 px-5 py-4 text-center">
+                    <span class="inline-block bg-sanjesh-navy text-white text-[11px] font-bold px-3 py-1 rounded-full mb-1.5">
+                        کارنامه الکترونیکی آزمون شبیه‌ساز کنکور
+                    </span>
+                    <h2 class="text-base sm:text-lg font-black text-sanjesh-navy">ورود به پنل مشاهده کارنامه و تراز</h2>
+                    <p class="text-xs text-slate-600 mt-1">
+                        شماره داوطلبی ۴ رقمی و رمز ورود درج‌شده روی کارت ورود به جلسه را وارد نمایید.
+                    </p>
+                </div>
+
+                <form id="formKarnamehLogin" class="p-6 space-y-4">
+                    <div>
+                        <label for="inpKarnCandId" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                            شماره داوطلبی (۴ رقمی):
+                        </label>
+                        <input type="text" id="inpKarnCandId" maxlength="6" inputmode="numeric" required autocomplete="off"
+                            placeholder="مثلاً: 1099"
+                            class="w-full px-4 py-3 text-center text-base font-extrabold tracking-widest border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-slate transition ltr-num">
+                    </div>
+
+                    <div>
+                        <label for="inpKarnCandPass" class="block text-xs sm:text-sm font-bold text-slate-700 mb-1.5">
+                            رمز ورود اختصاصی:
+                        </label>
+                        <input type="password" id="inpKarnCandPass" required autocomplete="off"
+                            placeholder="رمز درج‌شده روی کارت ورود به جلسه"
+                            class="w-full px-4 py-3 text-center text-sm font-extrabold tracking-wider border-2 border-slate-300 rounded-xl focus:outline-none focus:border-sanjesh-slate transition ltr-num">
+                    </div>
+
+                    <div id="boxKarnLoginError" class="hidden bg-red-50 border border-red-300 text-red-700 text-xs font-bold rounded-xl p-3 text-center leading-relaxed">
+                        شماره داوطلبی یا رمز ورود اختصاصی صحیح نمی‌باشد. لطفاً شماره داوطلبی و رمز درج‌شده روی کارت ورود به جلسه را بررسی کنید.
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-sanjesh-navy hover:bg-sanjesh-slate text-white font-black py-3 px-4 rounded-xl shadow-md transition cursor-pointer text-sm">
+                        ورود و نمایش کارنامه
+                    </button>
+                </form>
+            </div>
+
+            <!-- باکس وضعیت انتظار پیش از اسکن پاسخ‌برگ‌ها (بدون شماره صندلی) -->
+            <div id="karnamehPendingCard" class="hidden max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl border-2 border-sanjesh-navy shadow-xl overflow-hidden">
+                    <div class="bg-sanjesh-navy text-white px-5 py-4 flex items-center justify-between">
+                        <div>
+                            <h3 class="text-base font-black">وضعیت پرونده داوطلب در سامانه نتایج</h3>
+                            <p class="text-xs text-blue-200 mt-0.5">گروه مشاوره سپیده زهدی — آزمون جامع شبیه‌ساز کنکور تجربی</p>
+                        </div>
+                        <button type="button" onclick="logoutKarnamehView()"
+                            class="bg-white/15 hover:bg-white/25 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer">
+                            خروج
+                        </button>
+                    </div>
+
+                    <div class="p-6 space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+                            <div>
+                                <div class="text-xs text-slate-500">نام و نام خانوادگی</div>
+                                <div id="pendStudentName" class="text-base font-black text-sanjesh-navy mt-1">—</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500">شماره داوطلبی ۴ رقمی</div>
+                                <div id="pendStudentId" class="text-base font-black text-sanjesh-slate ltr-num mt-1">—</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 text-center space-y-2.5">
+                            <div class="inline-block bg-amber-500 text-white text-xs font-black px-3 py-1 rounded-full">
+                                پرونده داوطلب تایید شد — در انتظار اسکن پاسخ‌برگ‌ها و انتشار کارنامه
+                            </div>
+                            <p class="text-xs sm:text-sm font-bold text-amber-950 leading-relaxed pt-1">
+                                پاسخ‌برگ‌های آزمون شما هنوز اسکن نشده است. بلافاصله پس از پایان آزمون و اسکن پاسخ‌برگ‌ها توسط واحد اجرایی، درصد خام هر درس، تراز کنکور و رتبه کل در همین بخش قابل مشاهده خواهد بود.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- کارنامه کامل علمی پس از اسکن پاسخ‌برگ‌ها (بدون شماره صندلی) -->
+            <div id="karnamehFullSheetWrap" class="hidden space-y-4">
+                <div class="bg-white rounded-xl border border-slate-300 p-3 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+                    <div class="flex items-center gap-2 text-xs sm:text-sm font-black text-emerald-700">
+                        <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                        <span>کارنامه علمی آزمون شبیه‌ساز کنکور سراسری صادر شده است.</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="window.print()"
+                            class="bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm py-2 px-4 rounded-xl shadow transition cursor-pointer">
+                            چاپ / ذخیره PDF کارنامه
+                        </button>
+                        <button type="button" onclick="logoutKarnamehView()"
+                            class="bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 font-bold text-xs sm:text-sm py-2 px-4 rounded-xl transition cursor-pointer">
+                            خروج از کارنامه
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl border-2 border-sanjesh-navy p-4 sm:p-6 shadow-lg space-y-4 print-sheet">
+                    <div class="border-b-2 border-sanjesh-navy pb-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                        <div class="bg-[#0f2942] text-white px-4 py-2.5 rounded-xl text-center min-w-[215px]">
+                            <div class="text-sm font-black text-amber-300">گروه مشاوره سپیده زهدی</div>
+                            <div class="text-[11px] font-bold text-blue-100 mt-0.5">طراحی و تنظیم: امیرمحمد مختاری</div>
+                        </div>
+                        <div class="text-center">
+                            <h2 class="text-base sm:text-lg font-black text-sanjesh-navy">
+                                کارنامه علمی آزمون جامع شبیه‌ساز کنکور سراسری
+                            </h2>
+                            <p class="text-xs sm:text-sm font-bold text-slate-700 mt-0.5">
+                                گروه آزمایشی علوم تجربی — کد ۱۵۵ سوالی (دفترچه‌های A، B و C)
+                            </p>
+                        </div>
+                        <div class="border border-slate-300 bg-slate-50 px-3.5 py-2 rounded-xl text-xs space-y-1 min-w-[180px]">
+                            <div><strong>وضعیت جلسه:</strong> <span class="text-emerald-700 font-bold">حاضر در آزمون</span></div>
+                            <div><strong>دفترچه‌های اسکن‌شده:</strong> <span id="repScannedSheets" class="font-bold ltr-num">—</span></div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bg-sanjesh-navy text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-t-xl">
+                            ۱. مشخصات داوطلب، تراز کل و رتبه در آزمون
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse text-xs sm:text-sm text-center">
+                                <tbody>
+                                    <tr>
+                                        <th class="border border-slate-300 bg-slate-100 p-2 w-1/6">نام و نام خانوادگی</th>
+                                        <td class="border border-slate-300 p-2 w-2/6 font-black text-sanjesh-navy" id="repStudentName">—</td>
+                                        <th class="border border-slate-300 bg-slate-100 p-2 w-1/6">شماره داوطلبی</th>
+                                        <td class="border border-slate-300 p-2 w-2/6 font-black ltr-num text-sanjesh-slate" id="repStudentId">—</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="border border-slate-300 bg-slate-100 p-2">گروه آزمایشی</th>
+                                        <td class="border border-slate-300 p-2 font-bold">علوم تجربی (جمع ضرایب: ۳۶)</td>
+                                        <th class="border border-slate-300 bg-slate-100 p-2">تعداد شرکت‌کنندگان</th>
+                                        <td class="border border-slate-300 p-2 font-extrabold text-sanjesh-slate" id="repParticipants">—</td>
+                                    </tr>
+                                    <tr>
+                                        <th class="border border-slate-300 bg-blue-50 p-2 text-sanjesh-navy">نمره کل آزمون (تراز کل)</th>
+                                        <td class="border border-slate-300 bg-blue-50/60 p-2 font-black text-base text-sanjesh-navy ltr-num" id="repTotalTaraz">—</td>
+                                        <th class="border border-slate-300 bg-emerald-50 p-2 text-emerald-800">رتبه کل در آزمون</th>
+                                        <td class="border border-slate-300 bg-emerald-50/60 p-2 font-black text-base text-emerald-800 ltr-num" id="repTotalRank">—</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bg-sanjesh-navy text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-t-xl flex flex-wrap justify-between items-center gap-2">
+                            <span>۲. ریز نمرات، درصدها و تراز دروس اختصاصی (فرمول ۵۰۰۰ + ۱۰۰۰Z)</span>
+                            <span class="text-[11px] font-normal text-blue-200">هر ۳ پاسخ غلط یا دوگانه یک پاسخ صحیح را خنثی می‌کند</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full border-collapse text-xs text-center">
+                                <thead>
+                                    <tr class="bg-slate-800 text-white">
+                                        <th class="border border-slate-400 p-2">ردیف</th>
+                                        <th class="border border-slate-400 p-2">نام درس</th>
+                                        <th class="border border-slate-400 p-2">ضریب</th>
+                                        <th class="border border-slate-400 p-2">کل سوال</th>
+                                        <th class="border border-slate-400 p-2">صحیح</th>
+                                        <th class="border border-slate-400 p-2">غلط (با دوگانه)</th>
+                                        <th class="border border-slate-400 p-2">نزده</th>
+                                        <th class="border border-slate-400 p-2">درصد خام</th>
+                                        <th class="border border-slate-400 p-2">میانگین جمع</th>
+                                        <th class="border border-slate-400 p-2">بیشترین درصد</th>
+                                        <th class="border border-slate-400 p-2">تراز درس</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="repLessonsTableBody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="bg-slate-800 text-white text-xs sm:text-sm font-bold px-3.5 py-1.5 rounded-t-xl">
+                            ۳. تحلیل مدیریت زمان و افت انرژی بین دفترچه‌های A (۱–۴۵)، B (۴۶–۱۱۰) و C (۱۱۱–۱۵۵)
+                        </div>
+                        <div id="repEnergyCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-3 border border-t-0 border-slate-300 p-3 bg-slate-50 rounded-b-xl"></div>
+                    </div>
+
+                    <div class="border-2 border-sanjesh-slate bg-blue-50/70 rounded-xl p-3.5">
+                        <h3 class="text-xs sm:text-sm font-black text-sanjesh-navy border-b border-blue-200 pb-1.5 mb-2">
+                            ۴. تحلیل عملکرد و توصیه گروه مشاوره سپیده زهدی (امیرمحمد مختاری)
+                        </h3>
+                        <p id="repCounselorSummary" class="text-xs sm:text-sm text-slate-800 leading-relaxed text-justify"></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== تب ۳: پنل مدیریت مشاور (رمز: mokhtari1405) ==================== -->
+        <section id="tab-admin" class="hidden space-y-5 no-print">
+            <div class="bg-[#0a1d37] text-white rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-3">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="bg-amber-400 text-slate-950 text-[11px] font-black px-2.5 py-0.5 rounded-lg">پنل مدیریت و تصحیح</span>
+                        <h2 class="text-base sm:text-lg font-black">مدیریت کارت‌های ورود، اسکنر هوشمند OMR و انتشار در گیت‌هاب</h2>
+                    </div>
+                    <p class="text-xs text-slate-300 mt-1">گروه مشاوره سپیده زهدی — طراحی و تنظیم: امیرمحمد مختاری</p>
+                </div>
+                <button type="button" onclick="switchMainTab('card')"
+                    class="bg-white/15 hover:bg-white/25 text-white font-bold text-xs py-2.5 px-4 rounded-xl transition cursor-pointer">
+                    بازگشت به پورتال داوطلبان
+                </button>
+            </div>
+
+            <!-- زیرتب‌های پنل مدیریت -->
+            <div class="bg-white rounded-2xl border border-slate-300 p-1.5 flex flex-wrap gap-1.5 shadow-sm">
+                <button type="button" id="admSubBtn_students" onclick="switchAdminSubTab('students')"
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-sanjesh-navy text-white transition cursor-pointer">
+                    ۱. مدیریت داوطلبان و رمزهای یک‌بارمصرف
+                </button>
+                <button type="button" id="admSubBtn_omr" onclick="switchAdminSubTab('omr')"
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    ۲. اسکنر هوشمند OMR
+                </button>
+                <button type="button" id="admSubBtn_print" onclick="switchAdminSubTab('print')"
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    ۳. چاپ کارت‌ها و پاسخ‌برگ‌های استاندارد
+                </button>
+                <button type="button" id="admSubBtn_key" onclick="switchAdminSubTab('key')"
+                    class="flex-1 min-w-[165px] py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
+                    ۴. کلید ۱۵۵ سوال و خروجی گیت‌هاب
+                </button>
+            </div>
+
+            <!-- زیرتب ۱ مدیریت: داوطلبان و تمدید رمز یک‌بارمصرف کارت -->
+            <div id="admSubView_students" class="space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-3">
+                    <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">افزودن یا ویرایش داوطلب (بدون شماره صندلی)</h3>
+                    <form id="formAddEditStudent" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 items-end">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">شماره داوطلبی ۴ رقمی:</label>
+                            <input type="text" id="admInpId" required maxlength="6" placeholder="1014"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-center font-bold ltr-num text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رمز ۵ رقمی دریافت کارت:</label>
+                            <input type="text" id="admInpCardCode" required maxlength="5" placeholder="58391"
+                                class="w-full px-3 py-2 border border-amber-400 bg-amber-50/40 rounded-xl text-center font-bold ltr-num text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رمز ورود کارنامه:</label>
+                            <input type="text" id="admInpPass" required placeholder="رمز کارنامه"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-center font-bold ltr-num text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">نام و نام خانوادگی:</label>
+                            <input type="text" id="admInpName" required placeholder="نام و نام خانوادگی"
+                                class="w-full px-3 py-2 border border-slate-300 rounded-xl text-sm font-bold">
+                        </div>
+                        <button type="submit"
+                            class="bg-emerald-700 hover:bg-emerald-800 text-white font-extrabold text-xs py-2.5 px-4 rounded-xl shadow cursor-pointer">
+                            ذخیره داوطلب
+                        </button>
+                    </form>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">
+                            لیست داوطلبان و وضعیت رمزهای یک‌بارمصرف (<span id="admTotalStudentsCount" class="ltr-num">13</span> نفر)
+                        </h3>
+                        <input type="text" id="admSearchStudentInp" oninput="renderAdminStudentsTable()"
+                            placeholder="جستجوی نام یا شماره داوطلبی..."
+                            class="px-3.5 py-2 border border-slate-300 rounded-xl text-xs w-full sm:w-64">
+                    </div>
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-xs text-center">
+                            <thead>
+                                <tr class="bg-sanjesh-navy text-white">
+                                    <th class="border border-slate-400 p-2">رتبه</th>
+                                    <th class="border border-slate-400 p-2">شماره داوطلبی</th>
+                                    <th class="border border-slate-400 p-2">نام و نام خانوادگی</th>
+                                    <th class="border border-slate-400 p-2 bg-amber-900/60">رمز یک‌بارمصرف کارت</th>
+                                    <th class="border border-slate-400 p-2">رمز کارنامه</th>
+                                    <th class="border border-slate-400 p-2">وضعیت اسکن</th>
+                                    <th class="border border-slate-400 p-2">تراز کل</th>
+                                    <th class="border border-slate-400 p-2">عملیات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="admStudentsTbody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زیرتب ۲ مدیریت: اسکنر هوشمند OMR -->
+            <div id="admSubView_omr" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5">
+                <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-4">
+                    <div class="border-b border-slate-200 pb-3">
+                        <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">اسکنر هوشمند OMR (اصلاح پرسپکتیو + ذره‌بین + قرائت خودکار)</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">
+                            تصاویر پاسخ‌برگ‌ها را بارگذاری کنید؛ سیستم ۴ مربع مشکی گوشه و کد حبابی ۴ رقمی را تشخیص داده و گزینه‌ها را تصحیح می‌کند.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">آپلود تصویر پاسخ‌برگ (تکی یا دسته‌ای):</label>
+                            <input type="file" id="omrBatchFiles" accept="image/*" multiple
+                                class="w-full text-xs text-slate-600 file:ml-2 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-sanjesh-navy file:text-white hover:file:bg-sanjesh-slate cursor-pointer border border-slate-300 rounded-xl p-1">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">نوع پاسخ‌برگ:</label>
+                            <select id="omrSheetSelect" onchange="if(omrImgObj) runOmrPipeline()"
+                                class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs sm:text-sm font-bold focus:border-sanjesh-slate focus:outline-none">
+                                <option value="AUTO">تشخیص خودکار از روی مارکر بالای برگه</option>
+                                <option value="1A">دفترچه ۱-A (زیست‌شناسی: ۱ تا ۴۵)</option>
+                                <option value="2B">دفترچه ۲-B (فیزیک ۴۶–۷۵ و شیمی ۷۶–۱۱۰)</option>
+                                <option value="3C">دفترچه ۳-C (ریاضی ۱۱۱–۱۴۰ و زمین ۱۴۱–۱۵۵)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div id="omrBatchQueueBar" class="hidden bg-slate-100 border border-slate-300 rounded-xl p-2.5 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 text-xs font-extrabold text-sanjesh-navy">
+                            <span>صف تصاویر:</span>
+                            <span id="omrBatchCounter" class="bg-sanjesh-navy text-white px-2.5 py-0.5 rounded-full ltr-num">1 / 1</span>
+                            <span id="omrBatchFilename" class="text-slate-600 font-normal truncate max-w-[180px]">—</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="btnOmrPrev" onclick="stepOmrQueue(-1)"
+                                class="bg-white hover:bg-slate-200 border border-slate-300 text-xs font-bold px-3 py-1 rounded-lg cursor-pointer disabled:opacity-40">قبلی</button>
+                            <button type="button" id="btnOmrNext" onclick="stepOmrQueue(1)"
+                                class="bg-white hover:bg-slate-200 border border-slate-300 text-xs font-bold px-3 py-1 rounded-lg cursor-pointer disabled:opacity-40">بعدی</button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <button type="button" onclick="runDemoOmrSample('1A')"
+                            class="bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-300 font-bold text-xs py-2 px-3 rounded-xl transition cursor-pointer">
+                            تست آزمایشی اسکنر (1-A)
+                        </button>
+                        <button type="button" id="btnOmrReprocess" onclick="runOmrPipeline()" disabled
+                            class="bg-emerald-700 hover:bg-emerald-800 disabled:opacity-40 text-white font-extrabold text-xs py-2 px-4 rounded-xl shadow transition cursor-pointer">
+                            پردازش مجدد
+                        </button>
+                        <button type="button" id="btnOmrCornerMode" onclick="toggleOmrCornerMode()" disabled
+                            class="bg-slate-100 hover:bg-slate-200 disabled:opacity-40 text-slate-800 border border-slate-300 font-bold text-xs py-2 px-3 rounded-xl transition cursor-pointer">
+                            تنظیم دستی ۴ گوشه با ذره‌بین
+                        </button>
+                    </div>
+
+                    <div class="border-2 border-slate-300 rounded-xl bg-slate-900 overflow-hidden flex items-center justify-center relative min-h-[400px]">
+                        <canvas id="omrMainCanvas" class="max-w-full h-auto block touch-none cursor-crosshair"></canvas>
+                        <div id="omrMagnifierBox" class="hidden absolute top-3 left-3 border-2 border-amber-400 rounded-full overflow-hidden shadow-2xl bg-white pointer-events-none z-20">
+                            <canvas id="omrMagnifierCanvas" width="130" height="130"></canvas>
+                        </div>
+                        <div id="omrEmptyHint" class="text-center text-slate-400 p-6 text-xs space-y-2">
+                            <p class="font-bold text-sm text-slate-200">تصویر پاسخ‌برگ را انتخاب کنید</p>
+                            <p>سیستم به‌صورت خودکار کادر برگه را صاف کرده، کد داوطلبی حبابی را می‌خواند و گزینه‌ها را تصحیح می‌کند.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-300 p-4 shadow-sm space-y-3.5">
+                    <div class="border-b border-slate-200 pb-2.5 flex items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">نتایج تصحیح و اتصال به داوطلب</h3>
+                            <p class="text-[11px] text-slate-500" id="omrDetectedTitle">دفترچه فعال: —</p>
+                        </div>
+                        <span id="omrStatusBadge" class="text-[11px] font-bold bg-slate-100 text-slate-600 px-2.5 py-1 rounded-full">آماده</span>
+                    </div>
+
+                    <div id="omrLowConfBox" class="hidden bg-amber-50 border-2 border-amber-400 rounded-xl p-3 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-black text-amber-900">موارد کم‌رنگ یا نیازمند تایید سریع:</span>
+                            <span id="omrLowConfCount" class="bg-amber-500 text-white text-[10px] font-black px-2 py-0.5 rounded-full ltr-num">0</span>
+                        </div>
+                        <div id="omrLowConfBtns" class="flex flex-wrap gap-1.5"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">شماره داوطلبی (قرائت‌شده):</label>
+                            <input type="text" id="omrDetectedId" maxlength="6" oninput="syncOmrDetectedStudent()"
+                                class="w-full px-3 py-2 border-2 border-sanjesh-slate bg-blue-50/40 rounded-xl text-center font-black ltr-num text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">رمز ورود کارنامه:</label>
+                            <input type="text" id="omrDetectedPass"
+                                class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-center font-bold ltr-num text-sm">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">نام داوطلب متصل‌شده:</label>
+                        <input type="text" id="omrDetectedName"
+                            class="w-full px-3 py-2 border-2 border-slate-300 rounded-xl text-xs sm:text-sm font-bold">
+                    </div>
+
+                    <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5 space-y-1">
+                        <div class="text-xs font-extrabold text-sanjesh-navy">آمار محاسبه‌شده این پاسخ‌برگ:</div>
+                        <div id="omrStatsSummary" class="text-xs text-slate-600">هنوز پاسخ‌برگی اسکن نشده است.</div>
+                    </div>
+
+                    <div>
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-700">تغییر دستی تک‌تک سوالات (با کلیک):</span>
+                            <span class="text-[10px] text-slate-500">0:نزده | 1..4:گزینه | 9:دوگانه</span>
+                        </div>
+                        <div id="omrQuestionsStrip" class="max-h-44 overflow-y-auto border border-slate-300 rounded-xl p-2 bg-slate-50 grid grid-cols-5 gap-1.5 text-[11px]"></div>
+                    </div>
+
+                    <button type="button" id="btnSaveOmrScore" onclick="commitOmrToStudent()" disabled
+                        class="w-full bg-sanjesh-navy hover:bg-sanjesh-slate disabled:opacity-40 text-white font-black py-3 px-4 rounded-xl shadow-md transition cursor-pointer text-xs sm:text-sm">
+                        ثبت نهایی در کارنامه داوطلب
+                    </button>
+                    <div id="omrCommitToast" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-2.5 text-center"></div>
+                </div>
+            </div>
+
+            <!-- زیرتب ۳ مدیریت: چاپ کارت‌ها و پاسخ‌برگ‌های استاندارد -->
+            <div id="admSubView_print" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-300 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">چاپ یکجای کارت‌های ورود به جلسه و پاسخ‌برگ‌های کالیبره‌شده</h3>
+                        <p class="text-xs text-slate-600 mt-0.5">
+                            کارت ورود به جلسه تمامی داوطلبان یا پاسخ‌برگ‌های استاندارد OMR را به صورت A4 چاپ کنید.
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="printAllAdmissionCardsA4()"
+                            class="bg-amber-600 hover:bg-amber-700 text-white font-black text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow cursor-pointer">
+                            چاپ یکجای تمام کارت‌های ورود به جلسه
+                        </button>
+                        <button type="button" onclick="printAllOmrSheetsA4()"
+                            class="bg-emerald-700 hover:bg-emerald-800 text-white font-black text-xs sm:text-sm py-2.5 px-4 rounded-xl shadow cursor-pointer">
+                            چاپ پاسخ‌برگ‌های استاندارد OMR (۱-A، ۲-B و ۳-C)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="omrSheetsGallery" class="grid grid-cols-1 lg:grid-cols-3 gap-4 bg-slate-100 p-4 rounded-2xl border border-slate-300"></div>
+            </div>
+
+            <!-- زیرتب ۴ مدیریت: کلید ۱۵۵ سوال و خروجی نهایی index.html -->
+            <div id="admSubView_key" class="hidden space-y-4">
+                <div class="bg-white rounded-2xl border border-slate-300 p-5 shadow-sm space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-3">
+                        <div>
+                            <h3 class="text-sm sm:text-base font-black text-sanjesh-navy">
+                                کلید رسمی ۱۵۵ سوال آزمون (<span id="keyLenCounter" class="ltr-num text-sanjesh-slate">155</span> / 155)
+                            </h3>
+                            <p class="text-xs text-slate-600 mt-0.5">کلید رسمی ۱۵۵ سوال از پیش در سامانه ثبت شده و در صورت نیاز قابل ویرایش است.</p>
+                        </div>
+                        <button type="button" onclick="saveMasterKeyChanges()"
+                            class="bg-sanjesh-navy hover:bg-sanjesh-slate text-white font-extrabold text-xs sm:text-sm py-2.5 px-5 rounded-xl shadow cursor-pointer">
+                            ذخیره تغییرات کلید
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="lessonKeysGrid"></div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رشته یکپارچه کلید ۱۵۵ رقمی:</label>
+                        <textarea id="masterKeyTextarea" rows="2" maxlength="155" oninput="syncSubKeysFromMaster()"
+                            class="w-full p-2.5 border-2 border-slate-300 rounded-xl font-mono text-xs sm:text-sm tracking-widest ltr-num text-left"></textarea>
+                    </div>
+                    <div id="keySaveToast" class="hidden bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-2.5 text-center"></div>
+                </div>
+
+                <div class="bg-gradient-to-l from-blue-50 to-emerald-50 rounded-2xl border-2 border-sanjesh-navy p-5 shadow-sm space-y-3">
+                    <div>
+                        <h3 class="text-base font-black text-sanjesh-navy">دانلود فایل نهایی index.html برای انتشار در GitHub Pages</h3>
+                        <p class="text-xs text-slate-700 mt-1 leading-relaxed">
+                            پس از تغییر رمزها یا اسکن پاسخ‌برگ‌ها، با زدن دکمه زیر فایل نهایی <strong class="ltr-num">index.html</strong> دانلود می‌شود تا در مخزن گیت‌هاب جایگزین کنید.
+                        </p>
+                    </div>
+                    <button type="button" onclick="exportStandalonePortalHtml()"
+                        class="bg-sanjesh-navy hover:bg-sanjesh-slate text-white font-black text-xs sm:text-sm py-3.5 px-6 rounded-xl shadow-lg transition cursor-pointer inline-flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                        </svg>
+                        <span>دانلود فایل نهایی index.html برای انتشار در گیت‌هاب</span>
+                    </button>
+                    <div id="githubExportToast" class="hidden bg-emerald-100 border border-emerald-400 text-emerald-900 text-xs font-bold rounded-xl p-3"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- مودال ورود به پنل مدیریت مشاور -->
+        <div id="adminLoginModal" class="hidden fixed inset-0 bg-slate-900/75 z-50 flex items-center justify-center p-4 no-print">
+            <div class="bg-white rounded-2xl border-2 border-sanjesh-navy max-w-sm w-full p-5 shadow-2xl space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-200 pb-2.5">
+                    <h3 class="font-black text-sm text-sanjesh-navy">ورود به پنل مدیریت مشاور</h3>
+                    <button type="button" onclick="closeAdminModal()" class="text-slate-500 hover:text-slate-900 font-bold text-xl cursor-pointer">×</button>
+                </div>
+                <form id="formAdminLogin" class="space-y-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">رمز عبور پنل مدیریت:</label>
+                        <input type="password" id="inpAdminSecret" required placeholder="رمز عبور مدیر"
+                            class="w-full px-3 py-2.5 border-2 border-slate-300 rounded-xl text-center font-bold ltr-num">
+                        <p id="boxAdminModalError" class="hidden text-xs text-red-600 font-bold mt-1.5 text-center">رمز ورود پنل مدیریت نادرست است.</p>
+                    </div>
+                    <button type="submit"
+                        class="w-full bg-sanjesh-navy hover:bg-sanjesh-slate text-white font-extrabold text-xs py-2.5 rounded-xl cursor-pointer">
+                        ورود به پنل مدیریت
+                    </button>
+                </form>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ==================== فوتر رسمی سامانه ==================== -->
+    <footer class="bg-[#091a32] text-slate-300 border-t-2 border-sanjesh-navy py-3.5 px-4 text-xs no-print">
+        <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-right">
+            <div>
+                © کلیه حقوق این سامانه متعلق به <strong class="text-amber-300">گروه مشاوره سپیده زهدی</strong> است | طراحی و تنظیم: <strong class="text-white">امیرمحمد مختاری</strong>
+            </div>
+            <button type="button" onclick="openAdminModal()" class="bg-white/10 hover:bg-white/20 text-amber-300 font-bold px-3.5 py-1.5 rounded-lg transition cursor-pointer">
+                پنل مدیریت مشاور
+            </button>
+        </div>
+    </footer>
+
+    <!-- ==================== داده‌های اولیه سامانه (JSON امن و بدون خطای نحوی) ==================== -->
+    <script type="application/json" id="portal-seed-data">
+{
+  "adminSecret": "mokhtari1405",
+  "officialKey": "23222112332323111131321232422342222232314222432122121211231323213223122112121233221212223232222142222131331141213314121233213111121111311111222222223122212",
+  "students": [
+    { "id": "1001", "name": "امیر گرمابی", "cardCode": "84629", "cardUsed": false, "pass": "amir10", "scannedSheets": [], "answers": "" },
+    { "id": "1002", "name": "صبا همراه", "cardCode": "73915", "cardUsed": false, "pass": "saba20", "scannedSheets": [], "answers": "" },
+    { "id": "1003", "name": "هستی یوسف آبادی", "cardCode": "61048", "cardUsed": false, "pass": "hasti30", "scannedSheets": [], "answers": "" },
+    { "id": "1004", "name": "بهنوش فرنام", "cardCode": "92534", "cardUsed": false, "pass": "behnosh40", "scannedSheets": [], "answers": "" },
+    { "id": "1005", "name": "مهدیه افضلی پور", "cardCode": "35817", "cardUsed": false, "pass": "mahdie50", "scannedSheets": [], "answers": "" },
+    { "id": "1006", "name": "غزل عمارلو", "cardCode": "80462", "cardUsed": false, "pass": "ghazal60", "scannedSheets": [], "answers": "" },
+    { "id": "1007", "name": "حامد عربخانی", "cardCode": "59126", "cardUsed": false, "pass": "hamed70", "scannedSheets": [], "answers": "" },
+    { "id": "1008", "name": "آرشین جلیلی", "cardCode": "24783", "cardUsed": false, "pass": "arshin80", "scannedSheets": [], "answers": "" },
+    { "id": "1009", "name": "دانیال آتشگاهی", "cardCode": "67309", "cardUsed": false, "pass": "dani90", "scannedSheets": [], "answers": "" },
+    { "id": "1010", "name": "مهدیه سعد آبادی", "cardCode": "91452", "cardUsed": false, "pass": "mahdye100", "scannedSheets": [], "answers": "" },
+    { "id": "1011", "name": "نازنین خیرآبادی", "cardCode": "18647", "cardUsed": false, "pass": "Nazanin 110", "scannedSheets": [], "answers": "" },
+    { "id": "1012", "name": "فاطمه حسینی", "cardCode": "53904", "cardUsed": false, "pass": "fateme120", "scannedSheets": [], "answers": "" },
+    { "id": "1013", "name": "بهاره حصاری", "cardCode": "76218", "cardUsed": false, "pass": "bahare130", "scannedSheets": [], "answers": "" }
+  ]
+}
+    </script>
+
+    <!-- ==================== منطق اجرایی سامانه ==================== -->
+    <script>
+        (function() {
+            "use strict";
+
+            // ۱. تعریف فوری تابع جابه‌جایی تب‌ها روی window تا کلیک روی دکمه‌ها هرگز مسدود نشود
+            window.switchMainTab = function(tabName) {
+                var nav = document.getElementById("mainPortalNav");
+                var tCard = document.getElementById("tab-card");
+                var tKarn = document.getElementById("tab-karnameh");
+                var tAdmin = document.getElementById("tab-admin");
+                var btnCard = document.getElementById("navBtn_card");
+                var btnKarn = document.getElementById("navBtn_karnameh");
+
+                if (!tCard || !tKarn || !tAdmin) return;
+
+                if (tabName === "admin") {
+                    if (nav) nav.classList.add("hidden");
+                    tCard.classList.add("hidden");
+                    tKarn.classList.add("hidden");
+                    tAdmin.classList.remove("hidden");
+                    if (typeof window.renderAdminStudentsTable === "function") window.renderAdminStudentsTable();
+                    return;
+                }
+
+                if (nav) nav.classList.remove("hidden");
+                tAdmin.classList.add("hidden");
+
+                if (tabName === "karnameh") {
+                    tCard.classList.add("hidden");
+                    tKarn.classList.remove("hidden");
+                    if (btnKarn) {
+                        btnKarn.classList.remove("bg-slate-100", "text-slate-700");
+                        btnKarn.classList.add("bg-sanjesh-navy", "text-white", "shadow");
+                    }
+                    if (btnCard) {
+                        btnCard.classList.remove("bg-sanjesh-navy", "text-white", "shadow");
+                        btnCard.classList.add("bg-slate-100", "text-slate-700");
+                    }
+                } else {
+                    tKarn.classList.add("hidden");
+                    tCard.classList.remove("hidden");
+                    if (btnCard) {
+                        btnCard.classList.remove("bg-slate-100", "text-slate-700");
+                        btnCard.classList.add("bg-sanjesh-navy", "text-white", "shadow");
+                    }
+                    if (btnKarn) {
+                        btnKarn.classList.remove("bg-sanjesh-navy", "text-white", "shadow");
+                        btnKarn.classList.add("bg-slate-100", "text-slate-700");
+                    }
+                }
+            };
+
+            // اتصال مضاعف event listener برای اطمینان کامل در موبایل و دسکتاپ
+            var btnCardEl = document.getElementById("navBtn_card");
+            var btnKarnEl = document.getElementById("navBtn_karnameh");
+            if (btnCardEl) btnCardEl.addEventListener("click", function() { window.switchMainTab("card"); });
+            if (btnKarnEl) btnKarnEl.addEventListener("click", function() { window.switchMainTab("karnameh"); });
+
+            // ۲. نرمال‌سازی حروف فارسی/عربی و اعداد
+            function normalizeFa(str) {
+                if (!str) return "";
+                var s = String(str)
+                    .replace(/[\u200B-\u200D\uFEFF\u200C]/g, " ")
+                    .replace(/ي/g, "ی")
+                    .replace(/ك/g, "ک")
+                    .replace(/ة/g, "ه")
+                    .replace(/أ|إ|آ/g, "ا");
+                var faDigits = "۰۱۲۳۴۵۶۷۸۹";
+                var arDigits = "٠١٢٣٤٥٦٧٨٩";
+                for (var i = 0; i < 10; i++) {
+                    s = s.split(faDigits[i]).join(String(i)).split(arDigits[i]).join(String(i));
+                }
+                return s.replace(/\s+/g, " ").trim();
+            }
+
+            function normalizeCompact(str) {
+                return normalizeFa(str).replace(/\s+/g, "").toLowerCase();
+            }
+
+            // ۳. بارگذاری ایمن داده‌های JSON و همگام‌سازی با localStorage
+            var STORE_KEY = "zohdi_portal_key_v6";
+            var STORE_STUDENTS = "zohdi_portal_students_v6";
+            var STORE_USED_CODES = "zohdi_portal_used_codes_v6";
+
+            var seedData = {
+                adminSecret: "mokhtari1405",
+                officialKey: "2".repeat(155),
+                students: []
+            };
+
+            try {
+                var seedEl = document.getElementById("portal-seed-data");
+                if (seedEl && seedEl.textContent) {
+                    var parsedSeed = JSON.parse(seedEl.textContent);
+                    if (parsedSeed && typeof parsedSeed === "object") {
+                        seedData = parsedSeed;
+                    }
+                }
+            } catch (err) {
+                console.error("Seed JSON parse fallback:", err);
+            }
+
+            var ADMIN_SECRET = seedData.adminSecret || "mokhtari1405";
+            var ACTIVE_KEY = seedData.officialKey || "2".repeat(155);
+            var ACTIVE_STUDENTS = [];
+            var USED_CARD_CODES = {};
+            var currentCardStudent = null;
+            var failedAttempts = 0;
+            var lockoutUntil = 0;
+
+            try {
+                var savedKey = localStorage.getItem(STORE_KEY);
+                if (savedKey && savedKey.length === 155) ACTIVE_KEY = savedKey;
+
+                var savedUsed = localStorage.getItem(STORE_USED_CODES);
+                if (savedUsed) USED_CARD_CODES = JSON.parse(savedUsed) || {};
+
+                var savedStudentsRaw = localStorage.getItem(STORE_STUDENTS);
+                if (savedStudentsRaw) {
+                    var savedList = JSON.parse(savedStudentsRaw);
+                    var map = new Map();
+                    (seedData.students || []).forEach(function(s) {
+                        map.set(s.id, JSON.parse(JSON.stringify(s)));
+                    });
+                    if (Array.isArray(savedList)) {
+                        savedList.forEach(function(s) {
+                            var base = map.get(s.id) || {};
+                            var merged = Object.assign({}, base, s);
+                            if (base.cardCode && base.cardCode !== s.cardCode && !s.customRenewed) {
+                                merged.cardCode = base.cardCode;
+                                merged.cardUsed = false;
+                            }
+                            map.set(s.id, merged);
+                        });
+                    }
+                    ACTIVE_STUDENTS = Array.from(map.values());
+                } else {
+                    ACTIVE_STUDENTS = JSON.parse(JSON.stringify(seedData.students || []));
+                }
+            } catch (e) {
+                ACTIVE_STUDENTS = JSON.parse(JSON.stringify(seedData.students || []));
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORE_KEY, ACTIVE_KEY);
+                    localStorage.setItem(STORE_STUDENTS, JSON.stringify(ACTIVE_STUDENTS));
+                    localStorage.setItem(STORE_USED_CODES, JSON.stringify(USED_CARD_CODES));
+                } catch (e) {}
+            }
+
+            // ==================== ۴. منطق تب ۱: دریافت کارت ورود به جلسه ====================
+            var formCard = document.getElementById("formAdmissionLookup");
+            if (formCard) {
+                formCard.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    var errBox = document.getElementById("boxCardLookupError");
+                    var now = Date.now();
+
+                    if (now < lockoutUntil) {
+                        var sec = Math.ceil((lockoutUntil - now) / 1000);
+                        errBox.textContent = "به دلیل وارد کردن اطلاعات نادرست، فرم به مدت " + sec + " ثانیه مسدود است.";
+                        errBox.classList.remove("hidden");
+                        return;
+                    }
+
+                    var rawName = document.getElementById("inpCardStudentName").value;
+                    var rawCode = document.getElementById("inpCardOneTimeCode").value;
+                    var cName = normalizeCompact(rawName);
+                    var cCode = normalizeCompact(rawCode);
+
+                    errBox.classList.add("hidden");
+                    if (!cName || !cCode) return;
+
+                    var matched = ACTIVE_STUDENTS.find(function(st) {
+                        return normalizeCompact(st.name) === cName && normalizeCompact(st.cardCode) === cCode;
+                    });
+
+                    if (!matched) {
+                        failedAttempts++;
+                        document.getElementById("admissionCardResultWrap").classList.add("hidden");
+                        if (failedAttempts >= 5) {
+                            lockoutUntil = Date.now() + 30000;
+                            failedAttempts = 0;
+                            errBox.textContent = "۵ بار اطلاعات اشتباه وارد شد. برای امنیت سامانه، فرم به مدت ۳۰ ثانیه قفل شد.";
+                        } else {
+                            errBox.textContent = "نام و نام خانوادگی یا رمز ۵ رقمی یک‌بارمصرف دریافت کارت صحیح نیست.";
+                        }
+                        errBox.classList.remove("hidden");
+                        return;
+                    }
+
+                    var pinToken = matched.id + "_" + matched.cardCode;
+                    if (USED_CARD_CODES[pinToken] || matched.cardUsed) {
+                        document.getElementById("admissionCardResultWrap").classList.add("hidden");
+                        errBox.textContent = "این رمز ۵ رقمی یک‌بارمصرف قبلاً استفاده و منقضی شده است. برای دریافت رمز جدید با مشاور خود تماس بگیرید.";
+                        errBox.classList.remove("hidden");
+                        return;
+                    }
+
+                    failedAttempts = 0;
+                    USED_CARD_CODES[pinToken] = true;
+                    matched.cardUsed = true;
+                    saveState();
+
+                    renderAdmissionCard(matched);
+                });
+            }
+
+            function renderAdmissionCard(st) {
+                currentCardStudent = st;
+                window.switchMainTab("card");
+                document.getElementById("admissionCardResultWrap").classList.remove("hidden");
+                document.getElementById("outCardName").textContent = st.name;
+                document.getElementById("outCardId").textContent = st.id;
+                document.getElementById("outCardPass").textContent = st.pass;
+
+                var digits = String(st.id).padStart(4, "0").slice(0, 4).split("");
+                var svg = '<svg width="160" height="195" viewBox="0 0 160 195" class="border border-slate-200 rounded-lg bg-slate-50">';
+                for (var col = 0; col < 4; col++) {
+                    var cx = 26 + col * 36;
+                    svg += '<rect x="' + (cx - 12) + '" y="6" width="24" height="18" rx="4" fill="#0f2942"/>';
+                    svg += '<text x="' + cx + '" y="19" text-anchor="middle" font-size="11" font-weight="bold" fill="#fbbf24">' + digits[col] + '</text>';
+                    for (var d = 0; d <= 9; d++) {
+                        var cy = 34 + d * 16;
+                        var filled = String(d) === digits[col];
+                        svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="10" ry="6" fill="' + (filled ? "#0f2942" : "#ffffff") + '" stroke="#0f2942" stroke-width="1.2"/>';
+                        svg += '<text x="' + cx + '" y="' + (cy + 3.2) + '" text-anchor="middle" font-size="9" font-weight="bold" fill="' + (filled ? "#ffffff" : "#334155") + '">' + d + '</text>';
+                    }
+                }
+                svg += '</svg>';
+                document.getElementById("cardMiniBubblesBox").innerHTML = svg;
+                document.getElementById("admissionCardResultWrap").scrollIntoView({ behavior: "smooth", block: "start" });
+            }
+
+            window.copyStudentReportPass = function() {
+                if (!currentCardStudent) return;
+                var ta = document.createElement("textarea");
+                ta.value = currentCardStudent.pass;
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand("copy");
+                document.body.removeChild(ta);
+
+                var btn = document.getElementById("btnCopyCardPass");
+                var prev = btn.textContent;
+                btn.textContent = "رمز ورود کپی شد ✓";
+                setTimeout(function() { btn.textContent = prev; }, 2000);
+            };
+
+            window.downloadAdmissionCardPng = function() {
+                if (!currentCardStudent) return;
+                var st = currentCardStudent;
+                var can = document.createElement("canvas");
+                var W = 1000, H = 1360;
+                can.width = W; can.height = H;
+                var ctx = can.getContext("2d");
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(0, 0, W, H);
+                ctx.strokeStyle = "#0f2942";
+                ctx.lineWidth = 6;
+                ctx.strokeRect(24, 24, W - 48, H - 48);
+
+                ctx.fillStyle = "#0f2942";
+                ctx.fillRect(24, 24, W - 48, 130);
+                ctx.fillStyle = "#fbbf24";
+                ctx.fillRect(24, 150, W - 48, 6);
+
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "900 26px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("کارت رسمی ورود به جلسه آزمون جامع شبیه‌ساز کنکور سراسری", W / 2, 74);
+
+                ctx.fillStyle = "#bfdbfe";
+                ctx.font = "700 18px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("گروه آزمایشی علوم تجربی — گروه مشاوره سپیده زهدی (طراحی و تنظیم: امیرمحمد مختاری)", W / 2, 118);
+
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(50, 180, W - 100, 110);
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(50, 180, W - 100, 110);
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#334155";
+                ctx.font = "700 19px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("نام و نام خانوادگی داوطلب:", W - 75, 226);
+                ctx.fillStyle = "#0f2942";
+                ctx.font = "900 26px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText(st.name, W - 305, 227);
+
+                ctx.fillStyle = "#334155";
+                ctx.font = "700 18px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("گروه آزمایشی: علوم تجربی (جمعاً ۱۵۵ سوال — ۱۸۰ دقیقه)", W - 75, 268);
+
+                ctx.fillStyle = "#fffbeb";
+                ctx.fillRect(50, 315, W - 100, 315);
+                ctx.strokeStyle = "#d97706";
+                ctx.lineWidth = 3;
+                ctx.strokeRect(50, 315, W - 100, 315);
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#0f2942";
+                ctx.font = "900 20px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("اطلاعات محرمانه داوطلب و دسترسی به سامانه کارنامه و تراز:", W - 75, 355);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(560, 380, 360, 125);
+                ctx.strokeStyle = "#0f2942";
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(560, 380, 360, 125);
+                ctx.textAlign = "center";
+                ctx.fillStyle = "#475569";
+                ctx.font = "700 16px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("شماره داوطلبی ۴ رقمی", 740, 412);
+                ctx.fillStyle = "#0f2942";
+                ctx.font = "900 38px Tahoma, sans-serif";
+                ctx.fillText(st.id, 740, 462);
+                ctx.fillStyle = "#64748b";
+                ctx.font = "600 13px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("جهت درج در بالای هر ۳ پاسخ‌برگ", 740, 492);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(560, 520, 360, 90);
+                ctx.strokeStyle = "#d97706";
+                ctx.lineWidth = 2.5;
+                ctx.strokeRect(560, 520, 360, 90);
+                ctx.fillStyle = "#475569";
+                ctx.font = "700 15px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("رمز ورود اختصاصی مشاهده کارنامه و تراز:", 740, 550);
+                ctx.fillStyle = "#b45309";
+                ctx.font = "900 30px Tahoma, sans-serif";
+                ctx.fillText(st.pass, 740, 592);
+
+                ctx.fillStyle = "#ffffff";
+                ctx.fillRect(80, 380, 440, 230);
+                ctx.strokeStyle = "#cbd5e1";
+                ctx.lineWidth = 1.5;
+                ctx.strokeRect(80, 380, 440, 230);
+
+                ctx.fillStyle = "#0f2942";
+                ctx.font = "800 14px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("الگوی پر کردن حباب کد داوطلبی در بالای پاسخ‌برگ:", 300, 405);
+
+                var digits = String(st.id).padStart(4, "0").slice(0, 4).split("");
+                for (var col = 0; col < 4; col++) {
+                    var cx = 195 + col * 70;
+                    ctx.fillStyle = "#0f2942";
+                    ctx.fillRect(cx - 16, 416, 32, 20);
+                    ctx.fillStyle = "#fbbf24";
+                    ctx.font = "bold 13px Tahoma";
+                    ctx.fillText(digits[col], cx, 431);
+
+                    for (var d = 0; d <= 9; d++) {
+                        var cy = 450 + d * 16;
+                        var filled = String(d) === digits[col];
+                        ctx.beginPath();
+                        ctx.ellipse(cx, cy, 13, 6.2, 0, 0, Math.PI * 2);
+                        if (filled) {
+                            ctx.fillStyle = "#0f2942";
+                            ctx.fill();
+                        } else {
+                            ctx.fillStyle = "#ffffff";
+                            ctx.fill();
+                            ctx.strokeStyle = "#0f2942";
+                            ctx.lineWidth = 1.2;
+                            ctx.stroke();
+                        }
+                        ctx.fillStyle = filled ? "#ffffff" : "#334155";
+                        ctx.font = "bold 10px Tahoma";
+                        ctx.fillText(String(d), cx, cy + 3.5);
+                    }
+                }
+
+                ctx.fillStyle = "#1e4e79";
+                ctx.fillRect(50, 655, W - 100, 40);
+                ctx.fillStyle = "#ffffff";
+                ctx.font = "800 17px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("ساختار دفترچه‌ها، محدوده بودجه‌بندی و زمان‌بندی آزمون (جمعاً ۱۵۵ سوال — ۱۸۰ دقیقه)", W / 2, 681);
+
+                var rows = [
+                    ["دفترچه ۱ (A-101)", "زیست‌شناسی (۱ تا ۴۵)", "زیست دوازدهم فصل ۱ تا ۵", "۴۵ سوال — ۴۵ دقیقه"],
+                    ["دفترچه ۲ (B-202)", "فیزیک (۴۶–۷۵) و شیمی (۷۶–۱۱۰)", "فیزیک و شیمی دوازدهم فصل ۱ و ۲", "۶۵ سوال — ۷۵ دقیقه"],
+                    ["دفترچه ۳ (C-303)", "ریاضی (۱۱۱–۱۴۰) و زمین (۱۴۱–۱۵۵)", "تابع و مثلثات کامل + زمین منتخب", "۴۵ سوال — ۶۰ دقیقه"]
+                ];
+                rows.forEach(function(r, idx) {
+                    var ry = 695 + idx * 54;
+                    ctx.fillStyle = idx % 2 === 0 ? "#ffffff" : "#f1f5f9";
+                    ctx.fillRect(50, ry, W - 100, 54);
+                    ctx.strokeStyle = "#cbd5e1";
+                    ctx.lineWidth = 1.5;
+                    ctx.strokeRect(50, ry, W - 100, 54);
+
+                    ctx.textAlign = "right";
+                    ctx.fillStyle = "#0f2942";
+                    ctx.font = "800 15px Vazirmatn, Tahoma, sans-serif";
+                    ctx.fillText(r[0], W - 70, ry + 33);
+                    ctx.fillStyle = "#1e293b";
+                    ctx.font = "700 15px Vazirmatn, Tahoma, sans-serif";
+                    ctx.fillText(r[1], W - 245, ry + 33);
+                    ctx.fillStyle = "#475569";
+                    ctx.font = "600 14px Vazirmatn, Tahoma, sans-serif";
+                    ctx.fillText(r[2], W - 530, ry + 33);
+                    ctx.textAlign = "left";
+                    ctx.fillStyle = "#047857";
+                    ctx.font = "800 15px Vazirmatn, Tahoma, sans-serif";
+                    ctx.fillText(r[3], 70, ry + 33);
+                });
+
+                ctx.fillStyle = "#f8fafc";
+                ctx.fillRect(50, 880, W - 100, 405);
+                ctx.strokeStyle = "#0f2942";
+                ctx.lineWidth = 2;
+                ctx.strokeRect(50, 880, W - 100, 405);
+
+                ctx.textAlign = "right";
+                ctx.fillStyle = "#0f2942";
+                ctx.font = "900 18px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillText("توضیحات و مقررات مهم جلسه آزمون و نحوه دریافت کارنامه:", W - 75, 920);
+
+                var rules = [
+                    "۱. همراه داشتن این کارت، کارت شناسایی معتبر، مداد مشکی نرم (HB یا B2)، پاک‌کن و مدادتراش الزامی است.",
+                    "۲. آزمون دارای نمره منفی است (هر پاسخ صحیح ۳+ امتیاز و هر ۳ پاسخ غلط، یک پاسخ صحیح را خنثی می‌کند).",
+                    "۳. در ابتدای هر دفترچه، درج شماره داوطلبی ۴ رقمی و پر کردن حباب‌های مربوطه در بالای پاسخ‌برگ الزامی است.",
+                    "۴. پاسخ‌برگ هر دفترچه رأس زمان مقرر (۴۵، ۷۵ و ۶۰ دقیقه) جمع‌آوری می‌شود.",
+                    "۵. پس از اسکن پاسخ‌برگ‌ها، در سامانه زیر وارد تب «مشاهده کارنامه و تراز» شوید و با شماره داوطلبی",
+                    "    و رمز ورود درج‌شده روی این کارت، درصد خام، تراز کنکور (5000+1000Z) و رتبه خود را دریافت کنید:",
+                    "    نشانی سامانه: https://experaj5-code.github.io/Amazmoon-/"
+                ];
+
+                ctx.font = "600 15px Vazirmatn, Tahoma, sans-serif";
+                ctx.fillStyle = "#1e293b";
+                rules.forEach(function(line, i) {
+                    if (i >= 4) ctx.fillStyle = "#0f2942";
+                    ctx.fillText(line, W - 75, 965 + i * 43);
+                });
+
+                var link = document.createElement("a");
+                link.download = "Kart_Azmoon_" + st.id + "_" + st.name.replace(/\s+/g, "_") + ".png";
+                link.href = can.toDataURL("image/png");
+                link.click();
+            };
+
+            // ==================== ۵. موتور محاسبه درصد، تراز و رتبه ====================
+            var LESSONS = [
+                { key: "zist",  name: "زیست‌شناسی", coef: 12, start: 1,   end: 45,  sheet: "1A" },
+                { key: "fizik", name: "فیزیک",      coef: 7,  start: 46,  end: 75,  sheet: "2B" },
+                { key: "shimi", name: "شیمی",       coef: 9,  start: 76,  end: 110, sheet: "2B" },
+                { key: "riazi", name: "ریاضی",      coef: 7,  start: 111, end: 140, sheet: "3C" },
+                { key: "zamin", name: "زمین‌شناسی", coef: 1,  start: 141, end: 155, sheet: "3C" }
+            ];
+
+            function hasScannedData(st) {
+                if (st.scannedSheets && st.scannedSheets.length > 0) return true;
+                return /[1-49]/.test(st.answers || "");
+            }
+
+            function computeRankings() {
+                var key = (ACTIVE_KEY || "").padEnd(155, "1");
+                var evaluated = ACTIVE_STUDENTS.map(function(st) {
+                    var ans = (st.answers || "").padEnd(155, "0");
+                    var lessons = {};
+                    var totC = 0, totW = 0, totD = 0, totB = 0;
+
+                    LESSONS.forEach(function(les) {
+                        var c = 0, w = 0, d = 0, b = 0;
+                        var total = les.end - les.start + 1;
+                        for (var q = les.start; q <= les.end; q++) {
+                            var u = ans[q - 1];
+                            var k = key[q - 1];
+                            if (!u || u === "0" || u === "-") b++;
+                            else if (u === "9") d++;
+                            else if (u === k) c++;
+                            else w++;
+                        }
+                        totC += c; totW += w; totD += d; totB += b;
+                        var effWrong = w + d;
+                        var pct = (((3 * c) - effWrong) / (3 * total)) * 100;
+                        lessons[les.key] = { correct: c, wrong: w, double: d, effWrong: effWrong, blank: b, total: total, pct: pct };
+                    });
+
+                    return Object.assign({}, st, {
+                        scanned: hasScannedData(st),
+                        lessons: lessons,
+                        totC: totC, totW: totW, totD: totD, totB: totB
+                    });
+                });
+
+                var active = evaluated.filter(function(s) { return s.scanned; });
+                var n = active.length;
+                var stats = {};
+
+                LESSONS.forEach(function(les) {
+                    var pcts = active.map(function(s) { return s.lessons[les.key].pct; });
+                    var mean = n > 0 ? pcts.reduce(function(a, b) { return a + b; }, 0) / n : 35;
+                    var maxPct = n > 0 ? Math.max.apply(null, pcts) : 0;
+                    var variance = n > 1 ? pcts.reduce(function(a, b) { return a + Math.pow(b - mean, 2); }, 0) / n : 0;
+                    var sd = Math.sqrt(variance);
+                    var baseMean = mean;
+                    if (n <= 1 || !isFinite(sd) || sd < 0.001) {
+                        baseMean = n === 1 ? 35 : mean;
+                        sd = 18;
+                    }
+                    stats[les.key] = { mean: mean, maxPct: maxPct, baseMean: baseMean, sd: sd };
+                });
+
+                active.forEach(function(st) {
+                    var sumWeighted = 0;
+                    LESSONS.forEach(function(les) {
+                        var d = st.lessons[les.key];
+                        var stt = stats[les.key];
+                        var z = (d.pct - stt.baseMean) / stt.sd;
+                        var taraz = Math.round(5000 + 1000 * z);
+                        d.meanPct = stt.mean;
+                        d.maxPct = stt.maxPct;
+                        d.taraz = isFinite(taraz) ? taraz : 5000;
+                        sumWeighted += d.taraz * les.coef;
+                    });
+                    st.totalTaraz = Math.round(sumWeighted / 36);
+                });
+
+                active.sort(function(a, b) { return b.totalTaraz - a.totalTaraz; });
+                active.forEach(function(st, i) { st.rank = i + 1; });
+
+                var map = new Map();
+                active.forEach(function(s) { map.set(s.id, s); });
+
+                return evaluated.map(function(st) {
+                    if (map.has(st.id)) {
+                        return Object.assign({}, map.get(st.id), { activeCount: n });
+                    }
+                    return Object.assign({}, st, { totalTaraz: null, rank: null, activeCount: n });
+                });
+            }
+
+            // ==================== ۶. منطق تب ۲: مشاهده کارنامه و تراز ====================
+            var formKarn = document.getElementById("formKarnamehLogin");
+            if (formKarn) {
+                formKarn.addEventListener("submit", function(e) {
+                    e.preventDefault();
+                    var cId = normalizeCompact(document.getElementById("inpKarnCandId").value);
+                    var cPass = normalizeCompact(document.getElementById("inpKarnCandPass").value);
+                    var errBox = document.getElementById("boxKarnLoginError");
+
+                    var found = ACTIVE_STUDENTS.find(function(s) {
+                        return normalizeCompact(s.id) === cId && normalizeCompact(s.pass) === cPass;
+                    });
+
+                    if (!found) {
+                        errBox.classList.remove("hidden");
+                        return;
+                    }
+                    errBox.classList.add("hidden");
+                    openStudentKarnameh(found.id);
+                });
+            }
+
+            window.logoutKarnamehView = function() {
+                document.getElementById("karnamehPendingCard").classList.add("hidden");
+                document.getElementById("karnamehFullSheetWrap").classList.add("hidden");
+                document.getElementById("karnamehLoginCard").classList.remove("hidden");
+                document.getElementById("inpKarnCandPass").value = "";
+            };
+
+            function openStudentKarnameh(candId) {
+                var list = computeRankings();
+                var st = list.find(function(s) { return s.id === candId; });
+                if (!st) return;
+
+                document.getElementById("karnamehLoginCard").classList.add("hidden");
+
+                if (!st.scanned) {
+                    document.getElementById("karnamehFullSheetWrap").classList.add("hidden");
+                    document.getElementById("karnamehPendingCard").classList.remove("hidden");
+                    document.getElementById("pendStudentName").textContent = st.name;
+                    document.getElementById("pendStudentId").textContent = st.id;
+                    return;
+                }
+
+                document.getElementById("karnamehPendingCard").classList.add("hidden");
+                document.getElementById("karnamehFullSheetWrap").classList.remove("hidden");
+
+                document.getElementById("repScannedSheets").textContent = (st.scannedSheets && st.scannedSheets.length) ? st.scannedSheets.join(" ، ") : "1A , 2B , 3C";
+                document.getElementById("repStudentName").textContent = st.name;
+                document.getElementById("repStudentId").textContent = st.id;
+                document.getElementById("repParticipants").textContent = st.activeCount + " نفر";
+                document.getElementById("repTotalTaraz").textContent = st.totalTaraz.toLocaleString("en-US");
+                document.getElementById("repTotalRank").textContent = st.rank + " از " + st.activeCount;
+
+                var tbody = document.getElementById("repLessonsTableBody");
+                tbody.innerHTML = "";
+                LESSONS.forEach(function(les, idx) {
+                    var d = st.lessons[les.key];
+                    var tr = document.createElement("tr");
+                    tr.className = idx % 2 === 1 ? "bg-slate-50" : "bg-white";
+                    tr.innerHTML =
+                        '<td class="border border-slate-300 p-2 font-bold">' + (idx + 1) + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-extrabold text-right pr-3 text-sanjesh-navy">' + les.name + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-bold">' + les.coef + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-bold">' + d.total + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-bold text-emerald-700">' + d.correct + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-bold text-red-600">' + d.effWrong + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-bold text-slate-500">' + d.blank + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-black ' + (d.pct < 0 ? 'text-red-600' : 'text-emerald-700') + '"><span class="ltr-num">' + d.pct.toFixed(2) + '%</span></td>' +
+                        '<td class="border border-slate-300 p-2 font-semibold text-slate-700"><span class="ltr-num">' + d.meanPct.toFixed(2) + '%</span></td>' +
+                        '<td class="border border-slate-300 p-2 font-semibold text-slate-700"><span class="ltr-num">' + d.maxPct.toFixed(2) + '%</span></td>' +
+                        '<td class="border border-slate-300 p-2 font-black text-sanjesh-navy bg-blue-50/60"><span class="ltr-num">' + d.taraz.toLocaleString("en-US") + '</span></td>';
+                    tbody.appendChild(tr);
+                });
+
+                var eGrid = document.getElementById("repEnergyCardsGrid");
+                eGrid.innerHTML = "";
+                [
+                    { title: "دفترچه A (۱–۴۵) — زیست‌شناسی", keys: ["zist"], time: "۴۵ دقیقه" },
+                    { title: "دفترچه B (۴۶–۱۱۰) — فیزیک و شیمی", keys: ["fizik", "shimi"], time: "۷۵ دقیقه" },
+                    { title: "دفترچه C (۱۱۱–۱۵۵) — ریاضی و زمین", keys: ["riazi", "zamin"], time: "۶۰ دقیقه" }
+                ].forEach(function(bk) {
+                    var c = 0, w = 0, d = 0, b = 0, tot = 0;
+                    bk.keys.forEach(function(k) {
+                        c += st.lessons[k].correct; w += st.lessons[k].wrong;
+                        d += st.lessons[k].double; b += st.lessons[k].blank; tot += st.lessons[k].total;
+                    });
+                    var pct = (((3 * c) - (w + d)) / (3 * tot)) * 100;
+                    var barW = Math.max(0, Math.min(100, Math.round(pct)));
+                    var card = document.createElement("div");
+                    card.className = "bg-white border border-slate-300 rounded-xl p-3 text-xs space-y-1.5";
+                    card.innerHTML =
+                        '<div class="font-black text-sanjesh-navy flex justify-between"><span>' + bk.title + '</span><span class="text-[10px] bg-slate-100 px-2 py-0.5 rounded">' + bk.time + '</span></div>' +
+                        '<div class="font-bold">درصد دفترچه: <strong class="ltr-num ' + (pct < 0 ? 'text-red-600' : 'text-emerald-700') + '">' + pct.toFixed(1) + '%</strong></div>' +
+                        '<div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div class="h-full ' + (pct < 0 ? 'bg-red-500' : 'bg-emerald-600') + '" style="width:' + barW + '%"></div></div>' +
+                        '<div class="text-[11px] text-slate-600">صحیح: ' + c + ' | غلط: ' + (w + d) + ' | نزده: ' + b + '</div>';
+                    eGrid.appendChild(card);
+                });
+
+                var best = null, worst = null;
+                LESSONS.forEach(function(les) {
+                    var p = st.lessons[les.key].pct;
+                    if (!best || p > best.pct) best = { name: les.name, pct: p };
+                    if (!worst || p < worst.pct) worst = { name: les.name, pct: p };
+                });
+                document.getElementById("repCounselorSummary").textContent =
+                    "داوطلب گرامی «" + st.name + "»، قوی‌ترین عملکرد شما در درس «" + best.name + "» با درصد " + best.pct.toFixed(2) + "٪ ثبت شده و درس «" + worst.name + "» با درصد " + worst.pct.toFixed(2) + "٪ بیشترین ظرفیت را برای افزایش تراز دارد. مجموع پاسخ‌های منفی شما " + (st.totW + st.totD) + " سوال بوده است.";
+            }
+
+            // ==================== ۷. پنل مدیریت مشاور ====================
+            window.openAdminModal = function() {
+                document.getElementById("inpAdminSecret").value = "";
+                document.getElementById("boxAdminModalError").classList.add("hidden");
+                document.getElementById("adminLoginModal").classList.remove("hidden");
+            };
+
+            window.closeAdminModal = function() {
+                document.getElementById("adminLoginModal").classList.add("hidden");
+            };
+
+            document.getElementById("formAdminLogin").addEventListener("submit", function(e) {
+                e.preventDefault();
+                var val = normalizeCompact(document.getElementById("inpAdminSecret").value);
+                if (val === normalizeCompact(ADMIN_SECRET)) {
+                    window.closeAdminModal();
+                    window.switchMainTab("admin");
+                    window.switchAdminSubTab("students");
+                } else {
+                    document.getElementById("boxAdminModalError").classList.remove("hidden");
+                }
+            });
+
+            window.switchAdminSubTab = function(sub) {
+                ["students", "omr", "print", "key"].forEach(function(t) {
+                    document.getElementById("admSubView_" + t).classList.add("hidden");
+                    var b = document.getElementById("admSubBtn_" + t);
+                    b.classList.remove("bg-sanjesh-navy", "text-white");
+                    b.classList.add("bg-slate-100", "text-slate-700");
+                });
+                document.getElementById("admSubView_" + sub).classList.remove("hidden");
+                var act = document.getElementById("admSubBtn_" + sub);
+                act.classList.remove("bg-slate-100", "text-slate-700");
+                act.classList.add("bg-sanjesh-navy", "text-white");
+
+                if (sub === "students") window.renderAdminStudentsTable();
+                if (sub === "print") renderOmrSheetsGallery();
+                if (sub === "key") renderLessonKeysEditor();
+            };
+
+            document.getElementById("formAddEditStudent").addEventListener("submit", function(e) {
+                e.preventDefault();
+                var id = normalizeFa(document.getElementById("admInpId").value);
+                var cardCode = normalizeFa(document.getElementById("admInpCardCode").value).replace(/\D/g, "");
+                var pass = document.getElementById("admInpPass").value.trim();
+                var name = document.getElementById("admInpName").value.trim();
+                if (!id || !cardCode || !pass || !name) return;
+
+                var ex = ACTIVE_STUDENTS.find(function(s) { return s.id === id; });
+                if (ex) {
+                    delete USED_CARD_CODES[ex.id + "_" + ex.cardCode];
+                    ex.cardCode = cardCode;
+                    ex.cardUsed = false;
+                    ex.customRenewed = true;
+                    ex.pass = pass;
+                    ex.name = name;
+                } else {
+                    ACTIVE_STUDENTS.push({ id: id, name: name, cardCode: cardCode, cardUsed: false, customRenewed: true, pass: pass, scannedSheets: [], answers: "" });
+                }
+                saveState();
+                this.reset();
+                window.renderAdminStudentsTable();
+            });
+
+            window.renewOneTimeCardCode = function(id) {
+                var st = ACTIVE_STUDENTS.find(function(s) { return s.id === id; });
+                if (!st) return;
+                delete USED_CARD_CODES[st.id + "_" + st.cardCode];
+                st.cardCode = String(Math.floor(10000 + Math.random() * 90000));
+                st.cardUsed = false;
+                st.customRenewed = true;
+                saveState();
+                window.renderAdminStudentsTable();
+            };
+
+            window.renderAdminStudentsTable = function() {
+                var list = computeRankings();
+                var q = normalizeFa(document.getElementById("admSearchStudentInp").value).toLowerCase();
+                var filtered = list.filter(function(s) {
+                    return normalizeFa(s.name).toLowerCase().includes(q) || s.id.includes(q);
+                });
+                document.getElementById("admTotalStudentsCount").textContent = list.length;
+
+                var tbody = document.getElementById("admStudentsTbody");
+                tbody.innerHTML = "";
+                filtered.forEach(function(st, idx) {
+                    var used = Boolean(st.cardUsed || USED_CARD_CODES[st.id + "_" + st.cardCode]);
+                    var tr = document.createElement("tr");
+                    tr.className = idx % 2 === 1 ? "bg-slate-50" : "bg-white";
+                    tr.innerHTML =
+                        '<td class="border border-slate-300 p-2 font-black">' + (st.scanned ? st.rank : "—") + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-black ltr-num text-sanjesh-slate">' + st.id + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-extrabold text-right pr-3">' + st.name + '</td>' +
+                        '<td class="border border-slate-300 p-2 bg-amber-50/60">' +
+                            '<span class="font-mono ltr-num font-black text-amber-800">' + (st.cardCode || "—") + '</span>' +
+                            '<span class="block text-[10px] ' + (used ? "text-red-600 font-bold" : "text-emerald-700") + '">' + (used ? "(منقضی‌شده)" : "(فعال)") + '</span>' +
+                        '</td>' +
+                        '<td class="border border-slate-300 p-2 font-mono ltr-num font-bold">' + st.pass + '</td>' +
+                        '<td class="border border-slate-300 p-2">' + (st.scanned ? '<span class="bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded font-bold">اسکن شده</span>' : '<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-bold">در انتظار آزمون</span>') + '</td>' +
+                        '<td class="border border-slate-300 p-2 font-black ltr-num">' + (st.scanned ? st.totalTaraz.toLocaleString("en-US") : "—") + '</td>' +
+                        '<td class="border border-slate-300 p-2">' +
+                            '<div class="flex flex-wrap justify-center gap-1.5">' +
+                                '<button type="button" onclick="renewOneTimeCardCode(\'' + st.id + '\')" class="text-emerald-700 hover:underline font-bold cursor-pointer">تمدید رمز کارت</button>' +
+                                '<button type="button" onclick="editStudentRow(\'' + st.id + '\')" class="text-blue-700 hover:underline font-bold cursor-pointer">ویرایش</button>' +
+                                '<button type="button" onclick="deleteStudentRow(\'' + st.id + '\')" class="text-red-600 hover:underline font-bold cursor-pointer">حذف</button>' +
+                            '</div>' +
+                        '</td>';
+                    tbody.appendChild(tr);
+                });
+            };
+
+            window.editStudentRow = function(id) {
+                var st = ACTIVE_STUDENTS.find(function(s) { return s.id === id; });
+                if (!st) return;
+                document.getElementById("admInpId").value = st.id;
+                document.getElementById("admInpCardCode").value = st.cardCode || "";
+                document.getElementById("admInpPass").value = st.pass;
+                document.getElementById("admInpName").value = st.name;
+            };
+
+            window.deleteStudentRow = function(id) {
+                ACTIVE_STUDENTS = ACTIVE_STUDENTS.filter(function(s) { return s.id !== id; });
+                saveState();
+                window.renderAdminStudentsTable();
+            };
+
+            // ==================== ۸. پاسخ‌برگ‌های استاندارد OMR و چاپ دسته‌ای ====================
+            var OMR_TEMPLATES = {
+                "1A": {
+                    code: "1A", bits: [1, 0], title: "پاسخ‌برگ شماره ۱-A — زیست‌شناسی (۱ تا ۴۵)", qStart: 1, qEnd: 45,
+                    idGrid: { startX: 115, colStep: 36, startY: 205, rowStep: 22 },
+                    columns: [
+                        { qStart: 1,  qEnd: 15, xOpt1: 875, optStep: 42, startY: 495, rowStep: 52 },
+                        { qStart: 16, qEnd: 30, xOpt1: 585, optStep: 42, startY: 495, rowStep: 52 },
+                        { qStart: 31, qEnd: 45, xOpt1: 295, optStep: 42, startY: 495, rowStep: 52 }
+                    ]
+                },
+                "2B": {
+                    code: "2B", bits: [0, 1], title: "پاسخ‌برگ شماره ۲-B — فیزیک و شیمی (۴۶ تا ۱۱۰)", qStart: 46, qEnd: 110,
+                    idGrid: { startX: 115, colStep: 36, startY: 205, rowStep: 22 },
+                    columns: [
+                        { qStart: 46, qEnd: 62,  xOpt1: 905, optStep: 34, startY: 490, rowStep: 46 },
+                        { qStart: 63, qEnd: 78,  xOpt1: 685, optStep: 34, startY: 490, rowStep: 46 },
+                        { qStart: 79, qEnd: 94,  xOpt1: 465, optStep: 34, startY: 490, rowStep: 46 },
+                        { qStart: 95, qEnd: 110, xOpt1: 245, optStep: 34, startY: 490, rowStep: 46 }
+                    ]
+                },
+                "3C": {
+                    code: "3C", bits: [1, 1], title: "پاسخ‌برگ شماره ۳-C — ریاضی و زمین‌شناسی (۱۱۱ تا ۱۵۵)", qStart: 111, qEnd: 155,
+                    idGrid: { startX: 115, colStep: 36, startY: 205, rowStep: 22 },
+                    columns: [
+                        { qStart: 111, qEnd: 125, xOpt1: 875, optStep: 42, startY: 495, rowStep: 52 },
+                        { qStart: 126, qEnd: 140, xOpt1: 585, optStep: 42, startY: 495, rowStep: 52 },
+                        { qStart: 141, qEnd: 155, xOpt1: 295, optStep: 42, startY: 495, rowStep: 52 }
+                    ]
+                }
+            };
+
+            function buildOmrSheetSvg(code) {
+                var tpl = OMR_TEMPLATES[code];
+                var svg = '<svg viewBox="0 0 1000 1414" class="w-full bg-white shadow border border-slate-400 block">' +
+                    '<rect x="0" y="0" width="1000" height="1414" fill="#ffffff"/>' +
+                    '<rect x="42" y="42" width="36" height="36" fill="#000000"/>' +
+                    '<rect x="922" y="42" width="36" height="36" fill="#000000"/>' +
+                    '<rect x="922" y="1336" width="36" height="36" fill="#000000"/>' +
+                    '<rect x="42" y="1336" width="36" height="36" fill="#000000"/>' +
+                    (tpl.bits[0] ? '<rect x="334" y="101" width="22" height="22" fill="#000000"/>' : '<rect x="334" y="101" width="22" height="22" fill="none" stroke="#94a3b8" stroke-width="1"/>') +
+                    (tpl.bits[1] ? '<rect x="364" y="101" width="22" height="22" fill="#000000"/>' : '<rect x="364" y="101" width="22" height="22" fill="none" stroke="#94a3b8" stroke-width="1"/>') +
+                    '<rect x="85" y="85" width="830" height="1244" fill="none" stroke="#0f172a" stroke-width="3"/>' +
+                    '<line x1="85" y1="180" x2="915" y2="180" stroke="#0f172a" stroke-width="2"/>' +
+                    '<rect x="680" y="98" width="220" height="68" rx="8" fill="#eff6ff" stroke="#0f294a" stroke-width="2"/>' +
+                    '<text x="790" y="126" text-anchor="middle" font-size="16" font-weight="bold" fill="#0f294a">گروه مشاوره سپیده زهدی</text>' +
+                    '<text x="790" y="152" text-anchor="middle" font-size="12" fill="#334155">طراحی و تنظیم: امیرمحمد مختاری</text>' +
+                    '<text x="530" y="128" text-anchor="middle" font-size="19" font-weight="bold" fill="#0f172a">پاسخ‌برگ آزمون جامع شبیه‌ساز کنکور سراسری</text>' +
+                    '<text x="530" y="156" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">' + tpl.title + '</text>' +
+                    '<rect x="310" y="195" width="590" height="225" fill="#f8fafc" stroke="#334155" stroke-width="1.5"/>' +
+                    '<text x="880" y="235" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">نام و نام خانوادگی: ........................................................................</text>' +
+                    '<text x="880" y="285" text-anchor="end" font-size="16" font-weight="bold" fill="#0f172a">شماره داوطلبی (۴ رقمی): ........................    گروه آزمایشی: علوم تجربی</text>' +
+                    '<text x="880" y="335" text-anchor="end" font-size="14" fill="#334155">تذکر: بیضی‌های کد داوطلبی و گزینه‌ها را فقط با مداد مشکی نرم کاملاً پر کنید.</text>' +
+                    '<text x="880" y="380" text-anchor="end" font-size="14" font-bold fill="#991b1b">از تا زدن پاسخ‌برگ یا خط زدن روی ۴ مربع مشکی گوشه خودداری نمایید.</text>' +
+                    '<rect x="95" y="185" width="195" height="245" fill="#ffffff" stroke="#0f294a" stroke-width="2"/>' +
+                    '<text x="192" y="197" text-anchor="middle" font-size="11" font-weight="bold" fill="#0f294a">کد داوطلبی ۴ رقمی</text>';
+
+                var idCfg = tpl.idGrid;
+                for (var col = 0; col < 4; col++) {
+                    var cx = idCfg.startX + col * idCfg.colStep;
+                    for (var d = 0; d <= 9; d++) {
+                        var cy = idCfg.startY + d * idCfg.rowStep;
+                        svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="10" ry="7" fill="#ffffff" stroke="#0f172a" stroke-width="1.4"/>';
+                        svg += '<text x="' + cx + '" y="' + (cy + 3.5) + '" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155">' + d + '</text>';
+                    }
+                }
+                tpl.columns.forEach(function(col) {
+                    var leftX = col.xOpt1 - 3 * col.optStep - 25;
+                    var rightX = col.xOpt1 + 55;
+                    svg += '<rect x="' + leftX + '" y="450" width="' + (rightX - leftX) + '" height="860" fill="none" stroke="#0f172a" stroke-width="2"/>';
+                    svg += '<rect x="' + leftX + '" y="450" width="' + (rightX - leftX) + '" height="28" fill="#0f294a"/>';
+                    svg += '<text x="' + ((leftX + rightX) / 2) + '" y="469" text-anchor="middle" font-size="13" font-weight="bold" fill="#ffffff">سوالات ' + col.qStart + ' تا ' + col.qEnd + '</text>';
+                    for (var q = col.qStart; q <= col.qEnd; q++) {
+                        var cy = col.startY + (q - col.qStart) * col.rowStep;
+                        svg += '<text x="' + (col.xOpt1 + 36) + '" y="' + (cy + 5) + '" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a">' + q + '</text>';
+                        for (var o = 1; o <= 4; o++) {
+                            var cx = col.xOpt1 - (o - 1) * col.optStep;
+                            svg += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="12" ry="8" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>';
+                            svg += '<text x="' + cx + '" y="' + (cy + 4) + '" text-anchor="middle" font-size="11" font-weight="bold" fill="#334155">' + o + '</text>';
+                        }
+                    }
+                });
+                svg += '</svg>';
+                return svg;
+            }
+
+            function renderOmrSheetsGallery() {
+                document.getElementById("omrSheetsGallery").innerHTML = ["1A", "2B", "3C"].map(function(c) {
+                    return '<div class="bg-white p-2.5 rounded-xl border border-slate-300 space-y-2"><div class="text-center font-black text-xs text-sanjesh-navy">' + OMR_TEMPLATES[c].title + '</div>' + buildOmrSheetSvg(c) + '</div>';
+                }).join("");
+            }
+
+            window.printAllOmrSheetsA4 = function() {
+                var win = window.open("", "_blank");
+                if (!win) return;
+                var html = ["1A", "2B", "3C"].map(function(c) {
+                    return '<div style="page-break-after:always;width:210mm;height:297mm;margin:0 auto;">' + buildOmrSheetSvg(c) + '</div>';
+                }).join("");
+                win.document.write('<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>پاسخ‌برگ‌های استاندارد</title><style>@page{size:A4;margin:0;}body{margin:0;}</style></head><body>' + html + '</body></html>');
+                win.document.close();
+                setTimeout(function() { win.focus(); win.print(); }, 400);
+            };
+
+            window.printAllAdmissionCardsA4 = function() {
+                var win = window.open("", "_blank");
+                if (!win) return;
+                var cardsHtml = ACTIVE_STUDENTS.map(function(st) {
+                    return '<div style="page-break-after:always;border:2px solid #0f2942;border-radius:14px;padding:18px;margin:12px;font-family:Tahoma,sans-serif;">' +
+                        '<div style="background:#0f2942;color:#fff;padding:12px;border-radius:10px;text-align:center;border-bottom:4px solid #d97706;">' +
+                        '<div style="font-size:17px;font-weight:bold;">کارت رسمی ورود به جلسه آزمون جامع شبیه‌ساز کنکور سراسری (علوم تجربی)</div>' +
+                        '<div style="font-size:12px;color:#fde68a;margin-top:4px;">گروه مشاوره سپیده زهدی — طراحی و تنظیم: امیرمحمد مختاری</div></div>' +
+                        '<table style="width:100%;border-collapse:collapse;margin-top:14px;font-size:13px;text-align:center;">' +
+                        '<tr><th style="border:1px solid #94a3b8;background:#f1f5f9;padding:8px;">نام و نام خانوادگی</th><td style="border:1px solid #94a3b8;padding:8px;font-weight:bold;font-size:15px;" colspan="3">' + st.name + '</td></tr>' +
+                        '<tr><th style="border:1px solid #94a3b8;background:#fffbeb;padding:8px;">شماره داوطلبی ۴ رقمی</th><td style="border:1px solid #94a3b8;background:#fffbeb;padding:8px;font-weight:bold;font-size:18px;direction:ltr;">' + st.id + '</td>' +
+                        '<th style="border:1px solid #94a3b8;background:#fffbeb;padding:8px;">رمز ورود کارنامه</th><td style="border:1px solid #94a3b8;background:#fffbeb;padding:8px;font-weight:bold;font-size:16px;direction:ltr;">' + st.pass + '</td></tr></table>' +
+                        '<div style="margin-top:12px;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;padding:10px;font-size:12px;line-height:1.8;">' +
+                        '<strong>ساختار آزمون:</strong> دفترچه ۱ (زیست ۱ تا ۴۵ — ۴۵ دقیقه) | دفترچه ۲ (فیزیک ۴۶–۷۵ و شیمی ۷۶–۱۱۰ — ۷۵ دقیقه) | دفترچه ۳ (ریاضی ۱۱۱–۱۴۰ و زمین ۱۴۱–۱۵۵ — ۶۰ دقیقه).<br>' +
+                        '<strong>دریافت کارنامه:</strong> پس از اسکن پاسخ‌برگ‌ها، با شماره داوطلبی و رمز ورود فوق در سامانه <span style="direction:ltr;">https://experaj5-code.github.io/Amazmoon-/</span> کارنامه و تراز خود را دریافت نمایید.</div></div>';
+                }).join("");
+                win.document.write('<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><title>چاپ کارت‌های ورود به جلسه</title></head><body>' + cardsHtml + '</body></html>');
+                win.document.close();
+                setTimeout(function() { win.focus(); win.print(); }, 400);
+            };
+
+            // ==================== ۹. موتور اسکنر OMR ====================
+            var omrCanvas = document.getElementById("omrMainCanvas");
+            var omrCtx = omrCanvas.getContext("2d");
+            var omrMagBox = document.getElementById("omrMagnifierBox");
+            var omrMagCanvas = document.getElementById("omrMagnifierCanvas");
+            var omrMagCtx = omrMagCanvas.getContext("2d");
+
+            var omrQueue = [];
+            var omrQueueIdx = -1;
+            var omrImgObj = null;
+            var omrCorners = null;
+            var omrDragIdx = -1;
+            var omrRectified = null;
+            var omrViewMode = "rectified";
+            var omrSheetCode = "1A";
+            var omrAnswersMap = {};
+            var omrSuspectMap = {};
+
+            document.getElementById("omrBatchFiles").addEventListener("change", function(e) {
+                var files = Array.from(e.target.files || []);
+                if (!files.length) return;
+                omrQueue = [];
+                var done = 0;
+                files.forEach(function(f, idx) {
+                    var r = new FileReader();
+                    r.onload = function(ev) {
+                        var im = new Image();
+                        im.onload = function() {
+                            omrQueue[idx] = { name: f.name, img: im };
+                            done++;
+                            if (done === files.length) {
+                                omrQueueIdx = 0;
+                                updateOmrBatchBar();
+                                loadOmrImage(omrQueue[0].img);
+                            }
+                        };
+                        im.src = ev.target.result;
+                    };
+                    r.readAsDataURL(f);
+                });
+            });
+
+            function updateOmrBatchBar() {
+                var bar = document.getElementById("omrBatchQueueBar");
+                if (omrQueue.length <= 1) { bar.classList.add("hidden"); return; }
+                bar.classList.remove("hidden");
+                document.getElementById("omrBatchCounter").textContent = (omrQueueIdx + 1) + " / " + omrQueue.length;
+                document.getElementById("omrBatchFilename").textContent = omrQueue[omrQueueIdx].name;
+                document.getElementById("btnOmrPrev").disabled = omrQueueIdx <= 0;
+                document.getElementById("btnOmrNext").disabled = omrQueueIdx >= omrQueue.length - 1;
+            }
+
+            window.stepOmrQueue = function(step) {
+                var nxt = omrQueueIdx + step;
+                if (nxt < 0 || nxt >= omrQueue.length) return;
+                omrQueueIdx = nxt;
+                updateOmrBatchBar();
+                loadOmrImage(omrQueue[omrQueueIdx].img);
+            };
+
+            function loadOmrImage(img) {
+                omrImgObj = img;
+                document.getElementById("omrEmptyHint").classList.add("hidden");
+                document.getElementById("btnOmrReprocess").disabled = false;
+                document.getElementById("omrCommitToast").classList.add("hidden");
+                omrCorners = detectCorners(img);
+                window.runOmrPipeline();
+            }
+
+            function detectCorners(img) {
+                var sw = 440, sh = Math.round((img.height / img.width) * sw);
+                var c = document.createElement("canvas"); c.width = sw; c.height = sh;
+                var ctx = c.getContext("2d"); ctx.drawImage(img, 0, 0, sw, sh);
+                var d = ctx.getImageData(0, 0, sw, sh).data;
+                var gray = new Float32Array(sw * sh);
+                for (var i = 0; i < sw * sh; i++) gray[i] = 0.299 * d[i*4] + 0.587 * d[i*4+1] + 0.114 * d[i*4+2];
+
+                function scanBox(x0, x1, y0, y1, rx, ry) {
+                    var best = -Infinity, pt = { x: rx, y: ry };
+                    for (var y = y0 + 8; y < y1 - 8; y += 2) {
+                        for (var x = x0 + 8; x < x1 - 8; x += 2) {
+                            var inS = 0, inC = 0, outS = 0, outC = 0;
+                            for (var dy = -8; dy <= 8; dy++) {
+                                for (var dx = -8; dx <= 8; dx++) {
+                                    var v = gray[(y + dy) * sw + (x + dx)];
+                                    if (Math.abs(dx) <= 4 && Math.abs(dy) <= 4) { inS += v; inC++; }
+                                    else if (Math.abs(dx) >= 6 || Math.abs(dy) >= 6) { outS += v; outC++; }
+                                }
+                            }
+                            var inM = inS / inC, outM = outS / outC;
+                            if (inM < 105 && (outM - inM) > 75) {
+                                var score = (outM - inM) * 2.5 - Math.hypot(x - rx, y - ry) * 0.4;
+                                if (score > best) { best = score; pt = { x: x, y: y }; }
+                            }
+                        }
+                    }
+                    return { x: (pt.x / sw) * img.width, y: (pt.y / sh) * img.height };
+                }
+
+                var qw = Math.floor(sw * 0.35), qh = Math.floor(sh * 0.35);
+                return [
+                    scanBox(0, qw, 0, qh, 0, 0),
+                    scanBox(sw - qw, sw, 0, qh, sw, 0),
+                    scanBox(sw - qw, sw, sh - qh, sh, sw, sh),
+                    scanBox(0, qw, sh - qh, sh, 0, sh)
+                ];
+            }
+
+            function solveHomography(src, dst) {
+                var A = [], B = [];
+                for (var i = 0; i < 4; i++) {
+                    var u = dst[i].x, v = dst[i].y, x = src[i].x, y = src[i].y;
+                    A.push([u, v, 1, 0, 0, 0, -x * u, -x * v]); B.push(x);
+                    A.push([0, 0, 0, u, v, 1, -y * u, -y * v]); B.push(y);
+                }
+                for (var i = 0; i < 8; i++) {
+                    var maxR = i;
+                    for (var k = i + 1; k < 8; k++) if (Math.abs(A[k][i]) > Math.abs(A[maxR][i])) maxR = k;
+                    var tmpA = A[i]; A[i] = A[maxR]; A[maxR] = tmpA;
+                    var tmpB = B[i]; B[i] = B[maxR]; B[maxR] = tmpB;
+                    for (var k = i + 1; k < 8; k++) {
+                        var f = A[k][i] / (A[i][i] || 1e-9);
+                        B[k] -= f * B[i];
+                        for (var j = i; j < 8; j++) A[k][j] -= f * A[i][j];
+                    }
+                }
+                var h = new Array(9); h[8] = 1;
+                for (var i = 7; i >= 0; i--) {
+                    var s = B[i];
+                    for (var j = i + 1; j < 8; j++) s -= A[i][j] * h[j];
+                    h[i] = s / (A[i][i] || 1e-9);
+                }
+                return h;
+            }
+
+            window.runOmrPipeline = function() {
+                if (!omrImgObj || !omrCorners) return;
+                var sw = omrImgObj.width, sh = omrImgObj.height;
+                var sc = document.createElement("canvas"); sc.width = sw; sc.height = sh;
+                var sctx = sc.getContext("2d"); sctx.drawImage(omrImgObj, 0, 0);
+                var sd = sctx.getImageData(0, 0, sw, sh).data;
+
+                var W = 1000, H = 1414;
+                var dc = document.createElement("canvas"); dc.width = W; dc.height = H;
+                var dctx = dc.getContext("2d");
+                var dImg = dctx.createImageData(W, H);
+                var dd = dImg.data;
+                var Hmat = solveHomography(omrCorners, [{x:60,y:60},{x:940,y:60},{x:940,y:1354},{x:60,y:1354}]);
+                var gray = new Float32Array(W * H);
+
+                for (var y = 0; y < H; y++) {
+                    for (var x = 0; x < W; x++) {
+                        var denom = Hmat[6]*x + Hmat[7]*y + Hmat[8];
+                        var px = (Hmat[0]*x + Hmat[1]*y + Hmat[2]) / denom;
+                        var py = (Hmat[3]*x + Hmat[4]*y + Hmat[5]) / denom;
+                        var x0 = Math.floor(px), y0 = Math.floor(py);
+                        var di = (y * W + x) * 4;
+                        if (x0 >= 0 && x0 < sw - 1 && y0 >= 0 && y0 < sh - 1) {
+                            var dx = px - x0, dy = py - y0;
+                            var i00 = (y0 * sw + x0) * 4;
+                            for (var c = 0; c < 3; c++) {
+                                var top = sd[i00+c]*(1-dx) + sd[i00+4+c]*dx;
+                                var bot = sd[i00+sw*4+c]*(1-dx) + sd[i00+sw*4+4+c]*dx;
+                                dd[di+c] = Math.round(top*(1-dy) + bot*dy);
+                            }
+                            dd[di+3] = 255;
+                            gray[y*W+x] = 0.299*dd[di] + 0.587*dd[di+1] + 0.114*dd[di+2];
+                        } else {
+                            dd[di]=255; dd[di+1]=255; dd[di+2]=255; dd[di+3]=255; gray[y*W+x]=255;
+                        }
+                    }
+                }
+                dctx.putImageData(dImg, 0, 0);
+
+                function sampleCore(cx, cy, rx, ry) {
+                    var cSum = 0, cCnt = 0, ring = [];
+                    for (var dy = -ry - 7; dy <= ry + 7; dy++) {
+                        for (var dx = -rx - 7; dx <= rx + 7; dx++) {
+                            var px = Math.round(cx + dx), py = Math.round(cy + dy);
+                            if (px < 0 || px >= W || py < 0 || py >= H) continue;
+                            var d2 = (dx*dx)/(rx*rx) + (dy*dy)/(ry*ry);
+                            var v = gray[py * W + px];
+                            if (d2 <= 0.42) { cSum += v; cCnt++; }
+                            else if (d2 >= 1.65 && d2 <= 2.9) ring.push(v);
+                        }
+                    }
+                    var core = cCnt ? cSum / cCnt : 255;
+                    ring.sort(function(a, b) { return a - b; });
+                    var bg = ring.length ? ring[Math.floor(ring.length * 0.75)] : 245;
+                    return Math.max(0, Math.min(1, (bg - core) / Math.max(70, bg)));
+                }
+
+                var sel = document.getElementById("omrSheetSelect").value;
+                if (sel === "AUTO") {
+                    var b1 = sampleCore(345, 112, 11, 11) > 0.35 ? 1 : 0;
+                    var b2 = sampleCore(375, 112, 11, 11) > 0.35 ? 1 : 0;
+                    omrSheetCode = (b1 === 1 && b2 === 0) ? "1A" : (b1 === 0 && b2 === 1) ? "2B" : (b1 === 1 && b2 === 1) ? "3C" : "1A";
+                } else {
+                    omrSheetCode = sel;
+                }
+
+                var tpl = OMR_TEMPLATES[omrSheetCode];
+                document.getElementById("omrDetectedTitle").textContent = "دفترچه فعال: " + tpl.title;
+
+                var readCode = "";
+                for (var col = 0; col < 4; col++) {
+                    var cx = tpl.idGrid.startX + col * tpl.idGrid.colStep;
+                    var maxF = 0.25, pick = "0", by = tpl.idGrid.startY;
+                    for (var d = 0; d <= 9; d++) {
+                        var cy = tpl.idGrid.startY + d * tpl.idGrid.rowStep;
+                        var f = sampleCore(cx, cy, 10, 7);
+                        if (f > maxF) { maxF = f; pick = String(d); by = cy; }
+                    }
+                    readCode += pick;
+                    dctx.strokeStyle = "#1d4ed8"; dctx.lineWidth = 2.5;
+                    dctx.beginPath(); dctx.ellipse(cx, by, 12, 8, 0, 0, Math.PI * 2); dctx.stroke();
+                }
+
+                omrAnswersMap = {};
+                omrSuspectMap = {};
+                var keyStr = (ACTIVE_KEY || "").padEnd(155, "1");
+
+                tpl.columns.forEach(function(col) {
+                    for (var q = col.qStart; q <= col.qEnd; q++) {
+                        var cy = col.startY + (q - col.qStart) * col.rowStep;
+                        var kOpt = keyStr[q - 1];
+                        var opts = [];
+                        for (var o = 1; o <= 4; o++) {
+                            var cx = col.xOpt1 - (o - 1) * col.optStep;
+                            opts.push({ opt: String(o), cx: cx, fill: sampleCore(cx, cy, 12, 8) });
+                        }
+                        var solid = opts.filter(function(m) { return m.fill >= 0.34; });
+                        var faint = opts.filter(function(m) { return m.fill >= 0.20 && m.fill < 0.34; });
+                        var ans = "0";
+                        if (solid.length === 1) {
+                            ans = solid[0].opt;
+                            if (faint.length > 0) omrSuspectMap[q] = "پاک‌شدگی ناقص";
+                        } else if (solid.length > 1) ans = "9";
+                        else if (faint.length === 1) { ans = faint[0].opt; omrSuspectMap[q] = "کم‌رنگ"; }
+                        else if (faint.length > 1) { ans = "9"; omrSuspectMap[q] = "مخدوش"; }
+                        omrAnswersMap[q] = ans;
+
+                        if (omrSuspectMap[q]) {
+                            opts.filter(function(m) { return m.fill >= 0.20; }).forEach(function(m) {
+                                dctx.strokeStyle = "#f59e0b"; dctx.lineWidth = 3.5;
+                                dctx.beginPath(); dctx.ellipse(m.cx, cy, 15, 10.5, 0, 0, Math.PI * 2); dctx.stroke();
+                            });
+                        } else if (ans === kOpt) {
+                            dctx.strokeStyle = "#059669"; dctx.lineWidth = 3;
+                            dctx.beginPath(); dctx.ellipse(solid[0].cx, cy, 14, 9.5, 0, 0, Math.PI * 2); dctx.stroke();
+                        } else if (ans !== "0") {
+                            solid.forEach(function(f) {
+                                dctx.strokeStyle = "#dc2626"; dctx.lineWidth = 3;
+                                dctx.beginPath(); dctx.ellipse(f.cx, cy, 14, 9.5, 0, 0, Math.PI * 2); dctx.stroke();
+                            });
+                        }
+                    }
+                });
+
+                omrRectified = dc;
+                omrViewMode = "rectified";
+                renderRectifiedCanvas();
+
+                document.getElementById("btnOmrCornerMode").disabled = false;
+                document.getElementById("btnSaveOmrScore").disabled = false;
+                document.getElementById("omrStatusBadge").textContent = "تصحیح شد";
+                document.getElementById("omrDetectedId").value = readCode;
+                window.syncOmrDetectedStudent();
+                refreshOmrSidebar();
+            };
+
+            function renderRectifiedCanvas() {
+                if (!omrRectified) return;
+                var dw = 600, dh = Math.round((1414 / 1000) * dw);
+                omrCanvas.width = dw; omrCanvas.height = dh;
+                omrCtx.drawImage(omrRectified, 0, 0, dw, dh);
+            }
+
+            function renderCornerEditorCanvas() {
+                if (!omrImgObj) return;
+                var r = Math.min(1, 700 / omrImgObj.width);
+                omrCanvas.width = Math.round(omrImgObj.width * r);
+                omrCanvas.height = Math.round(omrImgObj.height * r);
+                omrCtx.drawImage(omrImgObj, 0, 0, omrCanvas.width, omrCanvas.height);
+                if (!omrCorners) return;
+                var pts = omrCorners.map(function(p) { return { x: p.x * r, y: p.y * r }; });
+                omrCtx.strokeStyle = "#10b981"; omrCtx.lineWidth = 2.5;
+                omrCtx.beginPath();
+                omrCtx.moveTo(pts[0].x, pts[0].y); omrCtx.lineTo(pts[1].x, pts[1].y);
+                omrCtx.lineTo(pts[2].x, pts[2].y); omrCtx.lineTo(pts[3].x, pts[3].y);
+                omrCtx.closePath(); omrCtx.stroke();
+                pts.forEach(function(pt, i) {
+                    omrCtx.fillStyle = i === omrDragIdx ? "#f59e0b" : "#ef4444";
+                    omrCtx.beginPath(); omrCtx.arc(pt.x, pt.y, 11, 0, Math.PI * 2); omrCtx.fill();
+                });
+            }
+
+            window.toggleOmrCornerMode = function() {
+                if (!omrImgObj || !omrRectified) return;
+                if (omrViewMode === "rectified") { omrViewMode = "source"; renderCornerEditorCanvas(); }
+                else { omrViewMode = "rectified"; renderRectifiedCanvas(); }
+            };
+
+            omrCanvas.addEventListener("pointerdown", function(e) {
+                if (omrViewMode !== "source" || !omrImgObj || !omrCorners) return;
+                var rect = omrCanvas.getBoundingClientRect();
+                var px = (e.clientX - rect.left) * (omrCanvas.width / rect.width);
+                var py = (e.clientY - rect.top) * (omrCanvas.height / rect.height);
+                var r = omrCanvas.width / omrImgObj.width;
+                omrCorners.forEach(function(c, i) {
+                    if (Math.hypot(c.x * r - px, c.y * r - py) < 26) {
+                        omrDragIdx = i;
+                        omrCanvas.setPointerCapture(e.pointerId);
+                    }
+                });
+            });
+
+            omrCanvas.addEventListener("pointermove", function(e) {
+                if (omrDragIdx < 0 || !omrImgObj) return;
+                var rect = omrCanvas.getBoundingClientRect();
+                var px = (e.clientX - rect.left) * (omrCanvas.width / rect.width);
+                var py = (e.clientY - rect.top) * (omrCanvas.height / rect.height);
+                var r = omrCanvas.width / omrImgObj.width;
+                var ox = Math.max(0, Math.min(omrImgObj.width, px / r));
+                var oy = Math.max(0, Math.min(omrImgObj.height, py / r));
+                omrCorners[omrDragIdx] = { x: ox, y: oy };
+                renderCornerEditorCanvas();
+                omrMagBox.classList.remove("hidden");
+                omrMagCtx.fillStyle = "#fff"; omrMagCtx.fillRect(0, 0, 130, 130);
+                omrMagCtx.drawImage(omrImgObj, ox - 40, oy - 40, 80, 80, 0, 0, 130, 130);
+            });
+
+            omrCanvas.addEventListener("pointerup", function() {
+                if (omrDragIdx >= 0) {
+                    omrDragIdx = -1;
+                    omrMagBox.classList.add("hidden");
+                }
+            });
+
+            window.syncOmrDetectedStudent = function() {
+                var code = normalizeCompact(document.getElementById("omrDetectedId").value);
+                var st = ACTIVE_STUDENTS.find(function(s) { return normalizeCompact(s.id) === code; });
+                if (st) {
+                    document.getElementById("omrDetectedName").value = st.name;
+                    document.getElementById("omrDetectedPass").value = st.pass;
+                }
+            };
+
+            function refreshOmrSidebar() {
+                var tpl = OMR_TEMPLATES[omrSheetCode];
+                var keyStr = (ACTIVE_KEY || "").padEnd(155, "1");
+                var cycle = ["0", "1", "2", "3", "4", "9"];
+
+                var sKeys = Object.keys(omrSuspectMap);
+                var sBox = document.getElementById("omrLowConfBox");
+                var sList = document.getElementById("omrLowConfBtns");
+                if (sKeys.length) {
+                    sBox.classList.remove("hidden");
+                    document.getElementById("omrLowConfCount").textContent = sKeys.length;
+                    sList.innerHTML = "";
+                    sKeys.forEach(function(qs) {
+                        var q = parseInt(qs, 10);
+                        var btn = document.createElement("button");
+                        btn.type = "button";
+                        btn.className = "bg-white border-2 border-amber-500 text-amber-950 font-extrabold text-[11px] px-2 py-0.5 rounded-lg cursor-pointer suspect-ring";
+                        btn.textContent = "سوال " + q + ": " + (omrAnswersMap[q] || "0");
+                        btn.onclick = function() {
+                            omrAnswersMap[q] = cycle[(cycle.indexOf(omrAnswersMap[q] || "0") + 1) % cycle.length];
+                            delete omrSuspectMap[q];
+                            refreshOmrSidebar();
+                        };
+                        sList.appendChild(btn);
+                    });
+                } else sBox.classList.add("hidden");
+
+                var sumBox = document.getElementById("omrStatsSummary");
+                sumBox.innerHTML = "";
+                LESSONS.filter(function(l) { return l.sheet === omrSheetCode; }).forEach(function(les) {
+                    var c = 0, w = 0, d = 0, b = 0;
+                    for (var q = les.start; q <= les.end; q++) {
+                        var u = omrAnswersMap[q] || "0", k = keyStr[q - 1];
+                        if (u === "0") b++; else if (u === "9") d++; else if (u === k) c++; else w++;
+                    }
+                    var pct = (((3 * c) - (w + d)) / (3 * (les.end - les.start + 1))) * 100;
+                    sumBox.innerHTML += '<div class="flex justify-between bg-white border border-slate-200 rounded p-1.5 mb-1"><strong>' + les.name + ':</strong><span>صحیح ' + c + ' | غلط ' + (w+d) + ' | نزده ' + b + '</span><strong class="ltr-num">' + pct.toFixed(1) + '%</strong></div>';
+                });
+
+                var strip = document.getElementById("omrQuestionsStrip");
+                strip.innerHTML = "";
+                for (var q = tpl.qStart; q <= tpl.qEnd; q++) {
+                    (function(qNum) {
+                        var u = omrAnswersMap[qNum] || "0", k = keyStr[qNum - 1];
+                        var cls = "bg-white border-slate-300";
+                        if (u !== "0") cls = (u === k) ? "bg-emerald-100 border-emerald-400 font-bold" : "bg-red-100 border-red-400 font-bold";
+                        var b = document.createElement("button");
+                        b.type = "button";
+                        b.className = "border rounded px-1 py-1 text-center cursor-pointer " + cls;
+                        b.innerHTML = '<span class="ltr-num">' + qNum + ':' + (u === "9" ? "دوگانه" : u) + '</span>';
+                        b.onclick = function() {
+                            omrAnswersMap[qNum] = cycle[(cycle.indexOf(omrAnswersMap[qNum] || "0") + 1) % cycle.length];
+                            delete omrSuspectMap[qNum];
+                            refreshOmrSidebar();
+                        };
+                        strip.appendChild(b);
+                    })(q);
+                }
+            }
+
+            window.commitOmrToStudent = function() {
+                var code = normalizeFa(document.getElementById("omrDetectedId").value);
+                var pass = document.getElementById("omrDetectedPass").value.trim() || code;
+                var name = document.getElementById("omrDetectedName").value.trim() || ("داوطلب " + code);
+                var tpl = OMR_TEMPLATES[omrSheetCode];
+                if (!code) return;
+
+                var st = ACTIVE_STUDENTS.find(function(s) { return normalizeCompact(s.id) === normalizeCompact(code); });
+                if (!st) {
+                    st = { id: code, name: name, cardCode: String(Math.floor(10000 + Math.random()*90000)), cardUsed: false, pass: pass, scannedSheets: [], answers: "0".repeat(155) };
+                    ACTIVE_STUDENTS.push(st);
+                } else {
+                    st.pass = pass;
+                    st.name = name;
+                }
+
+                var arr = (st.answers || "").padEnd(155, "0").split("");
+                for (var q = tpl.qStart; q <= tpl.qEnd; q++) arr[q - 1] = omrAnswersMap[q] || "0";
+                st.answers = arr.join("");
+                if (!st.scannedSheets) st.scannedSheets = [];
+                if (!st.scannedSheets.includes(omrSheetCode)) st.scannedSheets.push(omrSheetCode);
+
+                saveState();
+                var toast = document.getElementById("omrCommitToast");
+                toast.textContent = "دفترچه " + omrSheetCode + " برای «" + st.name + "» (" + st.id + ") با موفقیت ثبت شد.";
+                toast.classList.remove("hidden");
+            };
+
+            window.runDemoOmrSample = function(code) {
+                document.getElementById("omrSheetSelect").value = "AUTO";
+                var tpl = OMR_TEMPLATES[code];
+                var c = document.createElement("canvas"); c.width = 1000; c.height = 1414;
+                var ctx = c.getContext("2d");
+                ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, 1000, 1414);
+                ctx.fillStyle = "#000";
+                [[60,60],[940,60],[940,1354],[60,1354]].forEach(function(p) { ctx.fillRect(p[0]-18, p[1]-18, 36, 36); });
+                if (tpl.bits[0]) ctx.fillRect(334, 101, 22, 22);
+                if (tpl.bits[1]) ctx.fillRect(364, 101, 22, 22);
+
+                var digits = ["1", "0", "0", "1"];
+                for (var col = 0; col < 4; col++) {
+                    var cx = tpl.idGrid.startX + col * tpl.idGrid.colStep;
+                    var cy = tpl.idGrid.startY + parseInt(digits[col], 10) * tpl.idGrid.rowStep;
+                    ctx.beginPath(); ctx.ellipse(cx, cy, 10, 7, 0, 0, Math.PI * 2); ctx.fill();
+                }
+
+                var keyStr = (ACTIVE_KEY || "").padEnd(155, "1");
+                tpl.columns.forEach(function(col) {
+                    for (var q = col.qStart; q <= col.qEnd; q++) {
+                        var cy = col.startY + (q - col.qStart) * col.rowStep;
+                        var opt = (q % 7 === 0) ? 0 : (q % 5 === 0) ? ((parseInt(keyStr[q-1], 10) % 4) + 1) : parseInt(keyStr[q-1], 10);
+                        if (opt > 0) {
+                            var cx = col.xOpt1 - (opt - 1) * col.optStep;
+                            ctx.beginPath(); ctx.ellipse(cx, cy, 11.5, 7.5, 0, 0, Math.PI * 2); ctx.fill();
+                        }
+                    }
+                });
+
+                var im = new Image();
+                im.onload = function() { loadOmrImage(im); };
+                im.src = c.toDataURL("image/png");
+            };
+
+            // ==================== ۱۰. کلید ۱۵۵ سوال و خروجی گیت‌هاب ====================
+            function renderLessonKeysEditor() {
+                var kStr = (ACTIVE_KEY || "").padEnd(155, "1");
+                document.getElementById("masterKeyTextarea").value = kStr;
+                document.getElementById("keyLenCounter").textContent = kStr.length;
+
+                var grid = document.getElementById("lessonKeysGrid");
+                grid.innerHTML = "";
+                LESSONS.forEach(function(les) {
+                    var sub = kStr.slice(les.start - 1, les.end);
+                    var box = document.createElement("div");
+                    box.className = "bg-slate-50 border border-slate-300 rounded-xl p-3 space-y-1.5";
+                    box.innerHTML =
+                        '<div class="flex items-center justify-between text-xs font-black text-sanjesh-navy">' +
+                            '<span>' + les.name + ' (سوالات ' + les.start + ' تا ' + les.end + ')</span>' +
+                            '<span class="text-[11px] bg-blue-100 text-sanjesh-slate px-2 py-0.5 rounded ltr-num">' + (les.end - les.start + 1) + ' سوال</span>' +
+                        '</div>' +
+                        '<input type="text" data-les-key="' + les.key + '" maxlength="' + (les.end - les.start + 1) + '" value="' + sub + '" oninput="rebuildMasterFromSubKeys()" class="w-full px-2.5 py-1.5 border border-slate-300 rounded-lg font-mono text-xs tracking-widest ltr-num text-left bg-white">';
+                    grid.appendChild(box);
+                });
+            }
+
+            window.rebuildMasterFromSubKeys = function() {
+                var combined = "";
+                LESSONS.forEach(function(les) {
+                    var inp = document.querySelector('input[data-les-key="' + les.key + '"]');
+                    if (inp) combined += normalizeFa(inp.value).replace(/[^1-4]/g, "");
+                });
+                document.getElementById("masterKeyTextarea").value = combined;
+                document.getElementById("keyLenCounter").textContent = combined.length;
+            };
+
+            window.syncSubKeysFromMaster = function() {
+                var clean = normalizeFa(document.getElementById("masterKeyTextarea").value).replace(/[^1-4]/g, "");
+                document.getElementById("keyLenCounter").textContent = clean.length;
+                LESSONS.forEach(function(les) {
+                    var inp = document.querySelector('input[data-les-key="' + les.key + '"]');
+                    if (inp) inp.value = clean.slice(les.start - 1, les.end);
+                });
+            };
+
+            window.saveMasterKeyChanges = function() {
+                var clean = normalizeFa(document.getElementById("masterKeyTextarea").value).replace(/[^1-4]/g, "");
+                var toast = document.getElementById("keySaveToast");
+                if (clean.length !== 155) {
+                    toast.textContent = "خطا: طول کلید باید دقیقاً ۱۵۵ رقم بین ۱ تا ۴ باشد (طول فعلی: " + clean.length + ").";
+                    toast.className = "bg-red-50 border border-red-300 text-red-700 text-xs font-bold rounded-xl p-2.5 text-center";
+                    toast.classList.remove("hidden");
+                    return;
+                }
+                ACTIVE_KEY = clean;
+                document.getElementById("masterKeyTextarea").value = clean;
+                document.getElementById("keyLenCounter").textContent = "155";
+                saveState();
+                toast.textContent = "کلید رسمی ۱۵۵ سوال ذخیره شد.";
+                toast.className = "bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold rounded-xl p-2.5 text-center";
+                toast.classList.remove("hidden");
+            };
+
+            window.exportStandalonePortalHtml = function() {
+                var newSeedPayload = {
+                    adminSecret: ADMIN_SECRET,
+                    officialKey: ACTIVE_KEY,
+                    students: ACTIVE_STUDENTS
+                };
+
+                var clone = document.documentElement.cloneNode(true);
+                var cNav = clone.querySelector("#mainPortalNav");
+                var cCard = clone.querySelector("#tab-card");
+                var cCardRes = clone.querySelector("#admissionCardResultWrap");
+                var cKarn = clone.querySelector("#tab-karnameh");
+                var cAdmin = clone.querySelector("#tab-admin");
+                var cModal = clone.querySelector("#adminLoginModal");
+                var cSeed = clone.querySelector("#portal-seed-data");
+
+                if (cNav) cNav.classList.remove("hidden");
+                if (cCard) cCard.classList.remove("hidden");
+                if (cCardRes) cCardRes.classList.add("hidden");
+                if (cKarn) cKarn.classList.add("hidden");
+                if (cAdmin) cAdmin.classList.add("hidden");
+                if (cModal) cModal.classList.add("hidden");
+                if (cSeed) cSeed.textContent = "\n" + JSON.stringify(newSeedPayload, null, 2) + "\n    ";
+
+                var htmlText = "<!DOCTYPE html>\n" + clone.outerHTML;
+                var blob = new Blob([htmlText], { type: "text/html;charset=utf-8" });
+                var url = URL.createObjectURL(blob);
+                var a = document.createElement("a");
+                a.href = url;
+                a.download = "index.html";
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+
+                var toast = document.getElementById("githubExportToast");
+                toast.textContent = "فایل نهایی index.html شامل اطلاعات " + ACTIVE_STUDENTS.length + " داوطلب و کلید ۱۵۵ سوال دانلود شد.";
+                toast.classList.remove("hidden");
+            };
+        })();
+    </script>
+</body>
+</html>
